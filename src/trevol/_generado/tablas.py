@@ -3,21 +3,48 @@
 from __future__ import annotations
 
 from trevol._generado.models.balance_event_data import BalanceEventData
+from trevol._generado.models.catalog_event_data import CatalogEventData
 from trevol._generado.models.certificate_event_data import CertificateEventData
+from trevol._generado.models.dian_document_event_data import DianDocumentEventData
+from trevol._generado.models.dian_sync_event_data import DianSyncEventData
 from trevol._generado.models.document_event_data import DocumentEventData
 from trevol._generado.models.equivalent_document_event_data import EquivalentDocumentEventData
+from trevol._generado.models.invoice_batch_event_data import InvoiceBatchEventData
+from trevol._generado.models.invoice_contingency_event_data import InvoiceContingencyEventData
 from trevol._generado.models.numbering_expiring_event_data import NumberingExpiringEventData
 from trevol._generado.models.numbering_low_event_data import NumberingLowEventData
+from trevol._generado.models.numbering_range_event_data import NumberingRangeEventData
+from trevol._generado.models.numbering_range_exhausted_event_data import NumberingRangeExhaustedEventData
+from trevol._generado.models.numbering_request_event_data import NumberingRequestEventData
 from trevol._generado.models.payroll_event_data import PayrollEventData
 from trevol._generado.models.radian_event_data import RadianEventData
+from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
 VERSION = "0.1.0"
-API_VERSION = "2026-10-22"
+API_VERSION = "2026-11-18"
 
 # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key. solo_429: el resto.
 OPERACIONES = [
+    {
+        "operationId": "associateNumberingRange",
+        "metodo": "POST",
+        "ruta": "/numbering_ranges/{id}/associate",
+        "recurso": "NumberingRanges",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "cancelNumberingRequest",
+        "metodo": "POST",
+        "ruta": "/numbering_requests/{id}/cancel",
+        "recurso": "NumberingRequests",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None
+    },
     {
         "operationId": "correctCreditNote",
         "metodo": "PUT",
@@ -118,10 +145,28 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "createCustomer",
+        "metodo": "POST",
+        "ruta": "/customers",
+        "recurso": "Customers",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "createDebitNote",
         "metodo": "POST",
         "ruta": "/debit_notes",
         "recurso": "DebitNotes",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "createDianSync",
+        "metodo": "POST",
+        "ruta": "/dian_syncs",
+        "recurso": "DianSyncs",
         "idempotente": True,
         "reintento": "seguro",
         "binario": None
@@ -154,6 +199,33 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "createInvoiceBatch",
+        "metodo": "POST",
+        "ruta": "/invoice_batches",
+        "recurso": "InvoiceBatches",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "createNumberingRequest",
+        "metodo": "POST",
+        "ruta": "/numbering_requests",
+        "recurso": "NumberingRequests",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "createPaperNumberingRange",
+        "metodo": "POST",
+        "ruta": "/paper_numbering_ranges",
+        "recurso": "PaperNumberingRanges",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "createPayroll",
         "metodo": "POST",
         "ruta": "/payrolls",
@@ -172,10 +244,28 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "createProduct",
+        "metodo": "POST",
+        "ruta": "/products",
+        "recurso": "Products",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "createRadianEvent",
         "metodo": "POST",
         "ruta": "/radian_events",
         "recurso": "RadianEvents",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "createReportRun",
+        "metodo": "POST",
+        "ruta": "/report_runs",
+        "recurso": "ReportRuns",
         "idempotente": True,
         "reintento": "seguro",
         "binario": None
@@ -203,6 +293,15 @@ OPERACIONES = [
         "metodo": "POST",
         "ruta": "/webhook_endpoints",
         "recurso": "WebhookEndpoints",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None
+    },
+    {
+        "operationId": "deactivatePaperNumberingRange",
+        "metodo": "POST",
+        "ruta": "/paper_numbering_ranges/{id}/deactivate",
+        "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "solo_429",
         "binario": None
@@ -287,6 +386,15 @@ OPERACIONES = [
         "idempotente": False,
         "reintento": "seguro",
         "binario": "zip"
+    },
+    {
+        "operationId": "downloadDianDocumentXml",
+        "metodo": "GET",
+        "ruta": "/dian_documents/{id}/xml",
+        "recurso": "DianDocuments",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": "xml"
     },
     {
         "operationId": "downloadEquivalentDocumentAdjustmentDianResponse",
@@ -496,10 +604,46 @@ OPERACIONES = [
         "binario": "xml"
     },
     {
+        "operationId": "exportDocuments",
+        "metodo": "GET",
+        "ruta": "/reports/documents",
+        "recurso": "Reports",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": "csv"
+    },
+    {
+        "operationId": "getDianDocument",
+        "metodo": "GET",
+        "ruta": "/dian_documents/{id}",
+        "recurso": "DianDocuments",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "getDianSync",
+        "metodo": "GET",
+        "ruta": "/dian_syncs/{id}",
+        "recurso": "DianSyncs",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "getHealth",
         "metodo": "GET",
         "ruta": "/health",
         "recurso": "General",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "getRadianStatus",
+        "metodo": "GET",
+        "ruta": "/radian_status",
+        "recurso": "RadianStatus",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -523,10 +667,37 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "listCustomers",
+        "metodo": "GET",
+        "ruta": "/customers",
+        "recurso": "Customers",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "listDebitNotes",
         "metodo": "GET",
         "ruta": "/debit_notes",
         "recurso": "DebitNotes",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listDianDocuments",
+        "metodo": "GET",
+        "ruta": "/dian_documents",
+        "recurso": "DianDocuments",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listDianSyncs",
+        "metodo": "GET",
+        "ruta": "/dian_syncs",
+        "recurso": "DianSyncs",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -559,10 +730,46 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "listInvoiceBatches",
+        "metodo": "GET",
+        "ruta": "/invoice_batches",
+        "recurso": "InvoiceBatches",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "listInvoices",
         "metodo": "GET",
         "ruta": "/invoices",
         "recurso": "Invoices",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listNumberingRanges",
+        "metodo": "GET",
+        "ruta": "/numbering_ranges",
+        "recurso": "NumberingRanges",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listNumberingRequests",
+        "metodo": "GET",
+        "ruta": "/numbering_requests",
+        "recurso": "NumberingRequests",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listPaperNumberingRanges",
+        "metodo": "GET",
+        "ruta": "/paper_numbering_ranges",
+        "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -586,10 +793,28 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "listProducts",
+        "metodo": "GET",
+        "ruta": "/products",
+        "recurso": "Products",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "listRadianEvents",
         "metodo": "GET",
         "ruta": "/radian_events",
         "recurso": "RadianEvents",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "listReportRuns",
+        "metodo": "GET",
+        "ruta": "/report_runs",
+        "recurso": "ReportRuns",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -637,6 +862,15 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "markNumberingRequestSubmitted",
+        "metodo": "POST",
+        "ruta": "/numbering_requests/{id}/submitted",
+        "recurso": "NumberingRequests",
+        "idempotente": False,
+        "reintento": "solo_429",
         "binario": None
     },
     {
@@ -721,6 +955,15 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "refreshNumberingRanges",
+        "metodo": "POST",
+        "ruta": "/numbering_ranges/refresh",
+        "recurso": "NumberingRanges",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None
+    },
+    {
         "operationId": "resendEvent",
         "metodo": "POST",
         "ruta": "/events/{id}/resend",
@@ -752,6 +995,15 @@ OPERACIONES = [
         "metodo": "GET",
         "ruta": "/credit_notes/{id}",
         "recurso": "CreditNotes",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveCustomer",
+        "metodo": "GET",
+        "ruta": "/customers/{id}",
+        "recurso": "Customers",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -811,10 +1063,55 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "retrieveInvoiceBatch",
+        "metodo": "GET",
+        "ruta": "/invoice_batches/{id}",
+        "recurso": "InvoiceBatches",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "retrieveInvoiceTacitAcceptance",
         "metodo": "GET",
         "ruta": "/invoices/{id}/tacit_acceptance",
         "recurso": "Invoices",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveNumberingAssociation",
+        "metodo": "GET",
+        "ruta": "/numbering_associations/{id}",
+        "recurso": "NumberingAssociations",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveNumberingRange",
+        "metodo": "GET",
+        "ruta": "/numbering_ranges/{id}",
+        "recurso": "NumberingRanges",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveNumberingRequest",
+        "metodo": "GET",
+        "ruta": "/numbering_requests/{id}",
+        "recurso": "NumberingRequests",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrievePaperNumberingRange",
+        "metodo": "GET",
+        "ruta": "/paper_numbering_ranges/{id}",
+        "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -838,10 +1135,37 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "retrieveProduct",
+        "metodo": "GET",
+        "ruta": "/products/{id}",
+        "recurso": "Products",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "retrieveRadianEvent",
         "metodo": "GET",
         "ruta": "/radian_events/{id}",
         "recurso": "RadianEvents",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveReportRun",
+        "metodo": "GET",
+        "ruta": "/report_runs/{id}",
+        "recurso": "ReportRuns",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retrieveReportRunFile",
+        "metodo": "GET",
+        "ruta": "/report_runs/{id}/file",
+        "recurso": "ReportRuns",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None
@@ -874,12 +1198,30 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "retrieveTaxSummary",
+        "metodo": "GET",
+        "ruta": "/reports/tax_summary",
+        "recurso": "Reports",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "retrieveWebhookEndpoint",
         "metodo": "GET",
         "ruta": "/webhook_endpoints/{id}",
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "retryNumberingRequestAutomatic",
+        "metodo": "POST",
+        "ruta": "/numbering_requests/{id}/retry_automatic",
+        "recurso": "NumberingRequests",
+        "idempotente": False,
+        "reintento": "solo_429",
         "binario": None
     },
     {
@@ -991,6 +1333,33 @@ OPERACIONES = [
         "binario": None
     },
     {
+        "operationId": "updateCustomer",
+        "metodo": "PATCH",
+        "ruta": "/customers/{id}",
+        "recurso": "Customers",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "updatePaperNumberingRange",
+        "metodo": "PATCH",
+        "ruta": "/paper_numbering_ranges/{id}",
+        "recurso": "PaperNumberingRanges",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
+        "operationId": "updateProduct",
+        "metodo": "PATCH",
+        "ruta": "/products/{id}",
+        "recurso": "Products",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None
+    },
+    {
         "operationId": "updateWebhookEndpoint",
         "metodo": "PATCH",
         "ruta": "/webhook_endpoints/{id}",
@@ -1005,15 +1374,27 @@ OPERACIONES = [
 ETIQUETAS = [
     "Balance",
     "CreditNotes",
+    "Customers",
     "DebitNotes",
+    "DianDocuments",
+    "DianSyncs",
     "EquivalentDocumentAdjustments",
     "EquivalentDocuments",
     "Events",
     "General",
+    "InvoiceBatches",
     "Invoices",
+    "NumberingAssociations",
+    "NumberingRanges",
+    "NumberingRequests",
+    "PaperNumberingRanges",
     "PayrollAdjustments",
     "Payrolls",
+    "Products",
     "RadianEvents",
+    "RadianStatus",
+    "ReportRuns",
+    "Reports",
     "Requests",
     "SupportDocumentAdjustments",
     "SupportDocuments",
@@ -1040,10 +1421,20 @@ CLASE_POR_CODE = {
     "previous_event_pending": "ConflictError",
     "file_unavailable": "ConflictError",
     "webhook_limit_reached": "ConflictError",
+    "duplicate_customer": "ConflictError",
+    "duplicate_product": "ConflictError",
+    "company_busy": "ConflictError",
+    "confirmation_required": "ConflictError",
+    "numbering_request_in_progress": "ConflictError",
+    "range_protected": "ConflictError",
+    "paper_numbering_limit_reached": "ConflictError",
     "company_not_enabled": "PreconditionError",
     "numbering_unavailable": "PreconditionError",
     "certificate_problem": "PreconditionError",
     "tacit_acceptance_not_due": "PreconditionError",
+    "automatic_mode_unavailable": "PreconditionError",
+    "portal_read_required": "PreconditionError",
+    "report_too_large": "PreconditionError",
     "dian_rejected": "DianRejectedError",
     "insufficient_balance": "BalanceError",
     "top_up_below_minimum": "BalanceError",
@@ -1077,12 +1468,18 @@ EVENTO_MODELOS = {
     "credit_note.email_failed": DocumentEventData,
     "credit_note.error": DocumentEventData,
     "credit_note.rejected": DocumentEventData,
+    "customer.created": CatalogEventData,
+    "customer.deactivated": CatalogEventData,
+    "customer.updated": CatalogEventData,
     "debit_note.accepted": DocumentEventData,
     "debit_note.delivered": DocumentEventData,
     "debit_note.email_bounced": DocumentEventData,
     "debit_note.email_failed": DocumentEventData,
     "debit_note.error": DocumentEventData,
     "debit_note.rejected": DocumentEventData,
+    "dian_document.received": DianDocumentEventData,
+    "dian_sync.completed": DianSyncEventData,
+    "dian_sync.failed": DianSyncEventData,
     "equivalent_document.accepted": EquivalentDocumentEventData,
     "equivalent_document.delivered": EquivalentDocumentEventData,
     "equivalent_document.email_bounced": EquivalentDocumentEventData,
@@ -1096,22 +1493,36 @@ EVENTO_MODELOS = {
     "equivalent_document_adjustment.error": EquivalentDocumentEventData,
     "equivalent_document_adjustment.rejected": EquivalentDocumentEventData,
     "invoice.accepted": DocumentEventData,
+    "invoice.contingency": InvoiceContingencyEventData,
     "invoice.delivered": DocumentEventData,
     "invoice.email_bounced": DocumentEventData,
     "invoice.email_failed": DocumentEventData,
     "invoice.error": DocumentEventData,
     "invoice.rejected": DocumentEventData,
+    "invoice_batch.completed": InvoiceBatchEventData,
     "numbering.expiring": NumberingExpiringEventData,
     "numbering.low": NumberingLowEventData,
+    "numbering_range.associated": NumberingRangeEventData,
+    "numbering_range.association_failed": NumberingRangeEventData,
+    "numbering_range.exhausted": NumberingRangeExhaustedEventData,
+    "numbering_request.action_required": NumberingRequestEventData,
+    "numbering_request.canceled": NumberingRequestEventData,
+    "numbering_request.failed": NumberingRequestEventData,
+    "numbering_request.ready": NumberingRequestEventData,
     "payroll.accepted": PayrollEventData,
     "payroll.error": PayrollEventData,
     "payroll.rejected": PayrollEventData,
     "payroll_adjustment.accepted": PayrollEventData,
     "payroll_adjustment.error": PayrollEventData,
     "payroll_adjustment.rejected": PayrollEventData,
+    "product.created": CatalogEventData,
+    "product.deactivated": CatalogEventData,
+    "product.updated": CatalogEventData,
     "radian_event.accepted": RadianEventData,
     "radian_event.error": RadianEventData,
     "radian_event.rejected": RadianEventData,
+    "report.failed": ReportRunEventData,
+    "report.ready": ReportRunEventData,
     "support_document.accepted": SupportDocumentEventData,
     "support_document.error": SupportDocumentEventData,
     "support_document.rejected": SupportDocumentEventData,

@@ -21,6 +21,18 @@ from trevol._generado.api.requests_api import RequestsApi
 from trevol._generado.api.support_document_adjustments_api import SupportDocumentAdjustmentsApi
 from trevol._generado.api.support_documents_api import SupportDocumentsApi
 from trevol._generado.api.webhook_endpoints_api import WebhookEndpointsApi
+from trevol._generado.api.customers_api import CustomersApi
+from trevol._generado.api.dian_documents_api import DianDocumentsApi
+from trevol._generado.api.dian_syncs_api import DianSyncsApi
+from trevol._generado.api.invoice_batches_api import InvoiceBatchesApi
+from trevol._generado.api.numbering_associations_api import NumberingAssociationsApi
+from trevol._generado.api.numbering_ranges_api import NumberingRangesApi
+from trevol._generado.api.numbering_requests_api import NumberingRequestsApi
+from trevol._generado.api.paper_numbering_ranges_api import PaperNumberingRangesApi
+from trevol._generado.api.products_api import ProductsApi
+from trevol._generado.api.radian_status_api import RadianStatusApi
+from trevol._generado.api.report_runs_api import ReportRunsApi
+from trevol._generado.api.reports_api import ReportsApi
 from trevol._generado.tablas import API_VERSION, VERSION
 
 from .errores import ConfigurationError
@@ -96,6 +108,19 @@ class Trevol:
         self.support_document_adjustments = SupportDocumentAdjustmentsApi(cliente)
         self.support_documents = SupportDocumentsApi(cliente)
         self.webhook_endpoints = WebhookEndpointsApi(cliente)
+        # La API de noviembre de 2026 (docs/api/34 a 39).
+        self.customers = CustomersApi(cliente)
+        self.dian_documents = DianDocumentsApi(cliente)
+        self.dian_syncs = DianSyncsApi(cliente)
+        self.invoice_batches = InvoiceBatchesApi(cliente)
+        self.numbering_associations = NumberingAssociationsApi(cliente)
+        self.numbering_ranges = NumberingRangesApi(cliente)
+        self.numbering_requests = NumberingRequestsApi(cliente)
+        self.paper_numbering_ranges = PaperNumberingRangesApi(cliente)
+        self.products = ProductsApi(cliente)
+        self.radian_status = RadianStatusApi(cliente)
+        self.report_runs = ReportRunsApi(cliente)
+        self.reports = ReportsApi(cliente)
 
     def paginate(self, pagina: Callable[[Optional[str]], Any]) -> Iterator[Any]:
         """Recorre todas las páginas de un listado, perezosamente:

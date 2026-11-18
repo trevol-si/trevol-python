@@ -13,7 +13,7 @@ ESTADO = {"AuthenticationError": 401, "PermissionDeniedError": 403, "NotFoundErr
 
 
 def test_cubre_los_30_code():
-    assert len(TODOS) == 30
+    assert len(TODOS) == 40
 
 
 @pytest.mark.parametrize("clase,code", TODOS, ids=[c for _, c in TODOS])
