@@ -32,9 +32,10 @@ class Acquirer(BaseModel):
     document_number: Optional[StrictStr] = None
     found: Optional[StrictBool] = None
     name: Optional[StrictStr] = None
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(default=None, description="Null si la DIAN no lo tiene o si la llave no tiene el permiso `customers:read` (es un dato personal).")
+    personal_data: Optional[StrictStr] = Field(default=None, description="Solo si la llave no tiene el permiso `customers:read`: `email` viene en null. Valores conocidos: `redacted`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object", "document_type", "document_number", "found", "name", "email"]
+    __properties: ClassVar[List[str]] = ["object", "document_type", "document_number", "found", "name", "email", "personal_data"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -109,7 +110,8 @@ class Acquirer(BaseModel):
             "document_number": obj.get("document_number"),
             "found": obj.get("found"),
             "name": obj.get("name"),
-            "email": obj.get("email")
+            "email": obj.get("email"),
+            "personal_data": obj.get("personal_data")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

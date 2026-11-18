@@ -986,6 +986,7 @@ class SupportDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1054,6 +1055,7 @@ class SupportDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1122,6 +1124,7 @@ class SupportDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
