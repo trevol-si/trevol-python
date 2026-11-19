@@ -32,7 +32,7 @@ from .errores import (
     ValidationError,
     WebhookVerificationError,
 )
-from .llave import Entorno
+from .llave import Entorno, TipoDeLlave
 from .paginacion import paginar
 from .transporte import Decision, Resultado, decidir, espera_propia
 from .webhooks import Webhook
@@ -40,7 +40,7 @@ from .webhooks import Webhook
 __version__ = VERSION
 
 __all__ = [
-    "Trevol", "Webhook", "paginar", "decidir", "espera_propia", "Decision", "Resultado", "Entorno", "VERSION", "API_VERSION",
+    "Trevol", "Webhook", "paginar", "decidir", "espera_propia", "Decision", "Resultado", "Entorno", "TipoDeLlave", "VERSION", "API_VERSION",
     "TrevolError", "AuthenticationError", "PermissionDeniedError", "NotFoundError", "InvalidRequestError", "IdempotencyError",
     "ValidationError", "ConflictError", "PreconditionError", "DianRejectedError", "BalanceError", "RateLimitError",
     "DianUnavailableError", "InternalServerError", "APIConnectionError", "ConfigurationError", "WebhookVerificationError", "ErrorDeCampo",

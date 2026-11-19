@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from trevol._generado.api.account_api import AccountApi
 from trevol._generado.api.balance_api import BalanceApi
 from trevol._generado.api.credit_notes_api import CreditNotesApi
 from trevol._generado.api.customers_api import CustomersApi

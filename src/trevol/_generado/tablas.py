@@ -22,10 +22,11 @@ from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 API_VERSION = "2026-11-18"
 
-# seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key. solo_429: el resto.
+# seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto.
+# llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna.
 OPERACIONES = [
     {
         "operationId": "associateNumberingRange",
@@ -34,7 +35,8 @@ OPERACIONES = [
         "recurso": "NumberingRanges",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "cancelNumberingRequest",
@@ -43,7 +45,8 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctCreditNote",
@@ -52,7 +55,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctDebitNote",
@@ -61,7 +65,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctEquivalentDocument",
@@ -70,7 +75,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctEquivalentDocumentAdjustment",
@@ -79,7 +85,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctInvoice",
@@ -88,7 +95,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctPayroll",
@@ -97,7 +105,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctPayrollAdjustment",
@@ -106,7 +115,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctSupportDocument",
@@ -115,7 +125,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "correctSupportDocumentAdjustment",
@@ -124,7 +135,28 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "createAccountCompany",
+        "metodo": "POST",
+        "ruta": "/account/companies",
+        "recurso": "Account",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "createAccountCompanyApiKey",
+        "metodo": "POST",
+        "ruta": "/account/companies/{id}/api_keys",
+        "recurso": "Account",
+        "idempotente": True,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "administracion"
     },
     {
         "operationId": "createBalanceTopUp",
@@ -133,7 +165,8 @@ OPERACIONES = [
         "recurso": "Balance",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createCreditNote",
@@ -142,7 +175,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createCustomer",
@@ -151,7 +185,8 @@ OPERACIONES = [
         "recurso": "Customers",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createDebitNote",
@@ -160,7 +195,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createDianSync",
@@ -169,7 +205,8 @@ OPERACIONES = [
         "recurso": "DianSyncs",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createEquivalentDocument",
@@ -178,7 +215,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createEquivalentDocumentAdjustment",
@@ -187,7 +225,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createInvoice",
@@ -196,7 +235,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createInvoiceBatch",
@@ -205,7 +245,8 @@ OPERACIONES = [
         "recurso": "InvoiceBatches",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createNumberingRequest",
@@ -214,7 +255,8 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createPaperNumberingRange",
@@ -223,7 +265,8 @@ OPERACIONES = [
         "recurso": "PaperNumberingRanges",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createPayroll",
@@ -232,7 +275,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createPayrollAdjustment",
@@ -241,7 +285,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createProduct",
@@ -250,7 +295,8 @@ OPERACIONES = [
         "recurso": "Products",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createRadianEvent",
@@ -259,7 +305,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createReportRun",
@@ -268,7 +315,8 @@ OPERACIONES = [
         "recurso": "ReportRuns",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createSupportDocument",
@@ -277,7 +325,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createSupportDocumentAdjustment",
@@ -286,7 +335,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": True,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "createWebhookEndpoint",
@@ -295,7 +345,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "deactivatePaperNumberingRange",
@@ -304,7 +355,8 @@ OPERACIONES = [
         "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "deleteWebhookEndpoint",
@@ -313,7 +365,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadCreditNoteDianResponse",
@@ -322,7 +375,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadCreditNotePdf",
@@ -331,7 +385,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "pdf"
+        "binario": "pdf",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadCreditNoteXml",
@@ -340,7 +395,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadCreditNoteZip",
@@ -349,7 +405,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadDebitNoteDianResponse",
@@ -358,7 +415,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadDebitNotePdf",
@@ -367,7 +425,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "pdf"
+        "binario": "pdf",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadDebitNoteXml",
@@ -376,7 +435,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadDebitNoteZip",
@@ -385,7 +445,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadDianDocumentXml",
@@ -394,7 +455,8 @@ OPERACIONES = [
         "recurso": "DianDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentAdjustmentDianResponse",
@@ -403,7 +465,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentAdjustmentPdf",
@@ -412,7 +475,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "pdf"
+        "binario": "pdf",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentAdjustmentXml",
@@ -421,7 +485,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentAdjustmentZip",
@@ -430,7 +495,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentDianResponse",
@@ -439,7 +505,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentPdf",
@@ -448,7 +515,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "pdf"
+        "binario": "pdf",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentXml",
@@ -457,7 +525,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadEquivalentDocumentZip",
@@ -466,7 +535,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadInvoiceDianResponse",
@@ -475,7 +545,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadInvoicePdf",
@@ -484,7 +555,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "pdf"
+        "binario": "pdf",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadInvoiceXml",
@@ -493,7 +565,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadInvoiceZip",
@@ -502,7 +575,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollAdjustmentDianResponse",
@@ -511,7 +585,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollAdjustmentXml",
@@ -520,7 +595,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollAdjustmentZip",
@@ -529,7 +605,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollDianResponse",
@@ -538,7 +615,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollXml",
@@ -547,7 +625,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadPayrollZip",
@@ -556,7 +635,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "zip"
+        "binario": "zip",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadRadianEventXml",
@@ -565,7 +645,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadSupportDocumentAdjustmentDianResponse",
@@ -574,7 +655,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadSupportDocumentAdjustmentXml",
@@ -583,7 +665,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadSupportDocumentDianResponse",
@@ -592,7 +675,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "downloadSupportDocumentXml",
@@ -601,7 +685,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "xml"
+        "binario": "xml",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "exportDocuments",
@@ -610,7 +695,8 @@ OPERACIONES = [
         "recurso": "Reports",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": "csv"
+        "binario": "csv",
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "getDianDocument",
@@ -619,7 +705,8 @@ OPERACIONES = [
         "recurso": "DianDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "getDianSync",
@@ -628,7 +715,8 @@ OPERACIONES = [
         "recurso": "DianSyncs",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "getHealth",
@@ -637,7 +725,8 @@ OPERACIONES = [
         "recurso": "General",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "ninguna"
     },
     {
         "operationId": "getRadianStatus",
@@ -646,7 +735,58 @@ OPERACIONES = [
         "recurso": "RadianStatus",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "listAccountCompanies",
+        "metodo": "GET",
+        "ruta": "/account/companies",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "listAccountCompanyApiKeys",
+        "metodo": "GET",
+        "ruta": "/account/companies/{id}/api_keys",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "listAccountDianDocuments",
+        "metodo": "GET",
+        "ruta": "/account/dian_documents",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "listAccountRadianEvents",
+        "metodo": "GET",
+        "ruta": "/account/radian_events",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "listAccountRequests",
+        "metodo": "GET",
+        "ruta": "/account/requests",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
     },
     {
         "operationId": "listBalanceTransactions",
@@ -655,7 +795,8 @@ OPERACIONES = [
         "recurso": "Balance",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listCreditNotes",
@@ -664,7 +805,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listCustomers",
@@ -673,7 +815,8 @@ OPERACIONES = [
         "recurso": "Customers",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listDebitNotes",
@@ -682,7 +825,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listDianDocuments",
@@ -691,7 +835,8 @@ OPERACIONES = [
         "recurso": "DianDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listDianSyncs",
@@ -700,7 +845,8 @@ OPERACIONES = [
         "recurso": "DianSyncs",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listEquivalentDocumentAdjustments",
@@ -709,7 +855,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listEquivalentDocuments",
@@ -718,7 +865,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listEvents",
@@ -727,7 +875,8 @@ OPERACIONES = [
         "recurso": "Events",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listInvoiceBatches",
@@ -736,7 +885,8 @@ OPERACIONES = [
         "recurso": "InvoiceBatches",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listInvoices",
@@ -745,7 +895,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listNumberingRanges",
@@ -754,7 +905,8 @@ OPERACIONES = [
         "recurso": "NumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listNumberingRequests",
@@ -763,7 +915,8 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listPaperNumberingRanges",
@@ -772,7 +925,8 @@ OPERACIONES = [
         "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listPayrollAdjustments",
@@ -781,7 +935,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listPayrolls",
@@ -790,7 +945,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listProducts",
@@ -799,7 +955,8 @@ OPERACIONES = [
         "recurso": "Products",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listRadianEvents",
@@ -808,7 +965,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listReportRuns",
@@ -817,7 +975,8 @@ OPERACIONES = [
         "recurso": "ReportRuns",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listRequests",
@@ -826,7 +985,8 @@ OPERACIONES = [
         "recurso": "Requests",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listSupportDocumentAdjustments",
@@ -835,7 +995,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listSupportDocuments",
@@ -844,7 +1005,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listWebhookEndpointDeliveries",
@@ -853,7 +1015,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "listWebhookEndpoints",
@@ -862,7 +1025,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "markNumberingRequestSubmitted",
@@ -871,7 +1035,8 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewCreditNote",
@@ -880,7 +1045,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewDebitNote",
@@ -889,7 +1055,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewEquivalentDocument",
@@ -898,7 +1065,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewEquivalentDocumentAdjustment",
@@ -907,7 +1075,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewInvoice",
@@ -916,7 +1085,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewPayroll",
@@ -925,7 +1095,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewPayrollAdjustment",
@@ -934,7 +1105,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewSupportDocument",
@@ -943,7 +1115,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "previewSupportDocumentAdjustment",
@@ -952,7 +1125,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "refreshNumberingRanges",
@@ -961,7 +1135,8 @@ OPERACIONES = [
         "recurso": "NumberingRanges",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "resendEvent",
@@ -970,7 +1145,28 @@ OPERACIONES = [
         "recurso": "Events",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "retrieveAccount",
+        "metodo": "GET",
+        "ruta": "/account",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
+    },
+    {
+        "operationId": "retrieveAccountCompany",
+        "metodo": "GET",
+        "ruta": "/account/companies/{id}",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "administracion"
     },
     {
         "operationId": "retrieveBalance",
@@ -979,7 +1175,8 @@ OPERACIONES = [
         "recurso": "Balance",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveCompany",
@@ -988,7 +1185,8 @@ OPERACIONES = [
         "recurso": "General",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveCreditNote",
@@ -997,7 +1195,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveCustomer",
@@ -1006,7 +1205,8 @@ OPERACIONES = [
         "recurso": "Customers",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveDebitNote",
@@ -1015,7 +1215,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveDianAcquirer",
@@ -1024,7 +1225,8 @@ OPERACIONES = [
         "recurso": "General",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveEquivalentDocument",
@@ -1033,7 +1235,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveEquivalentDocumentAdjustment",
@@ -1042,7 +1245,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveEvent",
@@ -1051,7 +1255,8 @@ OPERACIONES = [
         "recurso": "Events",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveInvoice",
@@ -1060,7 +1265,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveInvoiceBatch",
@@ -1069,7 +1275,8 @@ OPERACIONES = [
         "recurso": "InvoiceBatches",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveInvoiceTacitAcceptance",
@@ -1078,7 +1285,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveNumberingAssociation",
@@ -1087,7 +1295,8 @@ OPERACIONES = [
         "recurso": "NumberingAssociations",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveNumberingRange",
@@ -1096,7 +1305,8 @@ OPERACIONES = [
         "recurso": "NumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveNumberingRequest",
@@ -1105,7 +1315,8 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrievePaperNumberingRange",
@@ -1114,7 +1325,8 @@ OPERACIONES = [
         "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrievePayroll",
@@ -1123,7 +1335,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrievePayrollAdjustment",
@@ -1132,7 +1345,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveProduct",
@@ -1141,7 +1355,8 @@ OPERACIONES = [
         "recurso": "Products",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveRadianEvent",
@@ -1150,7 +1365,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveReportRun",
@@ -1159,7 +1375,8 @@ OPERACIONES = [
         "recurso": "ReportRuns",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveReportRunFile",
@@ -1168,7 +1385,8 @@ OPERACIONES = [
         "recurso": "ReportRuns",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveSupportDocument",
@@ -1177,7 +1395,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveSupportDocumentAdjustment",
@@ -1186,7 +1405,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveTacitAcceptanceByCufe",
@@ -1195,7 +1415,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveTaxSummary",
@@ -1204,7 +1425,8 @@ OPERACIONES = [
         "recurso": "Reports",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retrieveWebhookEndpoint",
@@ -1213,7 +1435,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "retryNumberingRequestAutomatic",
@@ -1222,7 +1445,18 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "revokeAccountCompanyApiKey",
+        "metodo": "DELETE",
+        "ruta": "/account/companies/{id}/api_keys/{key_id}",
+        "recurso": "Account",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "administracion"
     },
     {
         "operationId": "rotateWebhookEndpointSecret",
@@ -1231,7 +1465,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendCreditNote",
@@ -1240,7 +1475,8 @@ OPERACIONES = [
         "recurso": "CreditNotes",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendDebitNote",
@@ -1249,7 +1485,8 @@ OPERACIONES = [
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendEquivalentDocument",
@@ -1258,7 +1495,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocuments",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendEquivalentDocumentAdjustment",
@@ -1267,7 +1505,8 @@ OPERACIONES = [
         "recurso": "EquivalentDocumentAdjustments",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendInvoice",
@@ -1276,7 +1515,8 @@ OPERACIONES = [
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendPayroll",
@@ -1285,7 +1525,8 @@ OPERACIONES = [
         "recurso": "Payrolls",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendPayrollAdjustment",
@@ -1294,7 +1535,8 @@ OPERACIONES = [
         "recurso": "PayrollAdjustments",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendRadianEvent",
@@ -1303,7 +1545,8 @@ OPERACIONES = [
         "recurso": "RadianEvents",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendSupportDocument",
@@ -1312,7 +1555,8 @@ OPERACIONES = [
         "recurso": "SupportDocuments",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "sendSupportDocumentAdjustment",
@@ -1321,7 +1565,8 @@ OPERACIONES = [
         "recurso": "SupportDocumentAdjustments",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "testWebhookEndpoint",
@@ -1330,7 +1575,8 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "solo_429",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "updateCustomer",
@@ -1339,7 +1585,8 @@ OPERACIONES = [
         "recurso": "Customers",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "updatePaperNumberingRange",
@@ -1348,7 +1595,8 @@ OPERACIONES = [
         "recurso": "PaperNumberingRanges",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "updateProduct",
@@ -1357,7 +1605,8 @@ OPERACIONES = [
         "recurso": "Products",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     },
     {
         "operationId": "updateWebhookEndpoint",
@@ -1366,12 +1615,14 @@ OPERACIONES = [
         "recurso": "WebhookEndpoints",
         "idempotente": False,
         "reintento": "seguro",
-        "binario": None
+        "binario": None,
+        "llave": "api_o_administracion"
     }
 ]
 
 # El nombre de cada etiqueta del SDK (una propiedad del cliente por etiqueta, en snake_case).
 ETIQUETAS = [
+    "Account",
     "Balance",
     "CreditNotes",
     "Customers",
@@ -1428,6 +1679,8 @@ CLASE_POR_CODE = {
     "numbering_request_in_progress": "ConflictError",
     "range_protected": "ConflictError",
     "paper_numbering_limit_reached": "ConflictError",
+    "company_exists": "ConflictError",
+    "key_limit_reached": "ConflictError",
     "company_not_enabled": "PreconditionError",
     "numbering_unavailable": "PreconditionError",
     "certificate_problem": "PreconditionError",
@@ -1441,6 +1694,7 @@ CLASE_POR_CODE = {
     "top_up_above_maximum": "BalanceError",
     "top_ups_unavailable": "BalanceError",
     "rate_limited": "RateLimitError",
+    "company_limit_reached": "RateLimitError",
     "dian_unavailable": "DianUnavailableError",
     "internal_error": "InternalServerError"
 }

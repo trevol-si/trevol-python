@@ -7,6 +7,7 @@ código generado sin envolverse (`ApiClient.call_api` solo relanza `ApiException
 
 from __future__ import annotations
 
+import copy
 import random as _azar_modulo
 import threading
 import time
@@ -90,6 +91,10 @@ class Opciones:
     llave: str
     api_version: str
     user_agent: str
+    #: `api` (tvl_) o `account` (tva_): decide si van `Trevol-Company` y `Trevol-Environment`.
+    tipo: str = "api"
+    #: `test` o `live`, el del prefijo de la llave: el valor de `Trevol-Environment`.
+    entorno: str = "test"
     max_reintentos: int = 2
     #: Segundos por intento.
     timeout: float = 65.0
@@ -99,7 +104,17 @@ class Opciones:
     uuid: Callable[[], str] = field(default=lambda: str(uuid.uuid4()))
 
     def __repr__(self) -> str:                      # la llave nunca sale en un repr, un log ni un traceback
-        return f"Opciones(api_version={self.api_version!r}, max_reintentos={self.max_reintentos!r}, timeout={self.timeout!r})"
+        return (f"Opciones(tipo={self.tipo!r}, entorno={self.entorno!r}, api_version={self.api_version!r}, "
+                f"max_reintentos={self.max_reintentos!r}, timeout={self.timeout!r})")
+
+
+# Las cabeceras que dicen a qué empresa va una petición hecha con una llave de administración. Las pone SOLO el SDK y SOLO con una tva_:
+# si vienen en `_headers`, se quitan (con una tvl_ la API las ignora, pero el SDK nunca las manda).
+_CABECERAS_DE_EMPRESA = frozenset({"trevol-company", "trevol-environment"})
+FALTA_EMPRESA = ("Con una llave de administración (tva_…), cada petición a una empresa lleva la empresa: pasa company=\"com_…\" a "
+                 "Trevol(...) o usa trevol.with_company(\"com_…\").")
+SOLO_ADMINISTRACION = ("Esta operación pide una llave de administración (tva_test_… o tva_live_…); una llave tvl_ es de una sola empresa. "
+                       "La crea el titular de la cuenta en https://platform.trevol.si/administracion.")
 
 
 _OPERACIONES = {(o["metodo"], o["ruta"]): o for o in OPERACIONES}
@@ -114,17 +129,39 @@ _ACCEPT = {"pdf": f"application/pdf, {_PROBLEMA}", "xml": f"application/xml, {_P
 class ClienteApi(ApiClient):
     """El `ApiClient` generado con la capa de Trevol: cabeceras, Idempotency-Key, reintentos y errores tipados."""
 
-    def __init__(self, configuration: Configuration, opciones: Opciones) -> None:
+    def __init__(self, configuration: Configuration, opciones: Opciones, empresa: Optional[str] = None) -> None:
         super().__init__(configuration)
         self._o = opciones
+        self._empresa = empresa
         self._local = threading.local()
         self.user_agent = opciones.user_agent
+
+    def derivar(self, empresa: str) -> "ClienteApi":
+        """Otro `ClienteApi` para OTRA empresa que comparte la configuración y el grupo de conexiones (`rest_client`): es barato."""
+        otro = copy.copy(self)
+        otro._empresa = empresa
+        otro._local = threading.local()
+        otro.default_headers = dict(self.default_headers)
+        return otro
+
+    def __repr__(self) -> str:                      # ni la llave ni nada sensible
+        return f"<ClienteApi {self._o!r} company={self._empresa!r}>"
 
     # Aquí se sabe QUÉ operación es: `resource_path` es la plantilla («/invoices/{id}/pdf»).
     def param_serialize(self, method, resource_path, path_params=None, query_params=None, header_params=None, body=None,
                         post_params=None, files=None, auth_settings=None, collection_formats=None, _host=None, _request_auth=None):
         op = _OPERACIONES.get((str(method).upper(), resource_path))
-        cabeceras = dict(header_params or {})
+        cabeceras = {k: v for k, v in (header_params or {}).items() if str(k).lower() not in _CABECERAS_DE_EMPRESA}
+        llave_op = op["llave"] if op else None
+        # Antes de la red: una llamada que la API rechazaría de seguro por la llave no sale.
+        if self._o.tipo == "api":
+            if llave_op == "administracion":
+                raise ConfigurationError(SOLO_ADMINISTRACION)
+        elif llave_op == "api_o_administracion":
+            if not self._empresa:
+                raise ConfigurationError(FALTA_EMPRESA)
+            cabeceras["Trevol-Company"] = self._empresa
+            cabeceras["Trevol-Environment"] = self._o.entorno
         clave: Optional[str] = None
         if op and op["idempotente"]:
             dada = cabeceras.get("Idempotency-Key")

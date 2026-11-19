@@ -122,3 +122,61 @@ def test_reintenta_contra_prism_con_la_misma_clave_y_agota_con_el_error_del_503(
     with pytest.raises(TrevolError) as e:
         cliente.invoices.create_invoice(invoice_input=ejemplo("createInvoice"), idempotency_key="PRUEBA-PRISM-1", **prefer("code=503"))
     assert e.value.status == 503 and e.value.idempotency_key == "PRUEBA-PRISM-1" and len(esperas) == 1
+
+
+# ── La llave de administración (tva_) ──────────────────────────────────────
+TVA = "tva_test_" + "c4" * 32
+EMPRESA = "com_3f0c1a2b3f0c1a2b3f0c1a2b3f0c1a2b"
+
+
+@pytest.fixture(scope="module")
+def cuenta():
+    return Trevol(TVA, base_url=URL, max_retries=0)
+
+
+def test_account_retrieve_y_lista_de_empresas_con_paginate(cuenta):
+    with con_violaciones():
+        info = cuenta.account.retrieve_account()
+        vistas = []
+        for e in cuenta.paginate(lambda c: cuenta.account.list_account_companies(limit=2, starting_after=c)):
+            vistas.append(e.id)
+            if len(vistas) == 3:                          # Prism repite la misma página con has_more=true (C8)
+                break
+    assert info.object == "account_key_info" and vistas and all(v.startswith("com_") for v in vistas)
+
+
+def test_account_alta_de_empresa_y_llave_y_revocacion(cuenta):
+    with con_violaciones():
+        empresa = cuenta.account.create_account_company(account_company_input=ejemplo("createAccountCompany"))
+        llave = cuenta.account.create_account_company_api_key(id=EMPRESA, account_api_key_input=ejemplo("createAccountCompanyApiKey"))
+        revocada = cuenta.account.revoke_account_company_api_key(id=EMPRESA, key_id="key_" + "0" * 32)
+        llaves = cuenta.account.list_account_company_api_keys(id=EMPRESA, status="active")
+        una = cuenta.account.retrieve_account_company(id=EMPRESA)
+    assert empresa.object == "company" and llave.object == "api_key" and revocada.status == "revoked"
+    assert llaves.object == "list" and una.id.startswith("com_")
+
+
+def test_account_documentos_eventos_y_peticiones_de_la_cuenta(cuenta):
+    with con_violaciones():
+        docs = cuenta.account.list_account_dian_documents(company=EMPRESA, direction="received", limit=5)
+        eventos = cuenta.account.list_account_radian_events(code="030", limit=5)
+        peticiones = cuenta.account.list_account_requests(status=404, limit=5)
+    assert docs.object == eventos.object == peticiones.object == "list"
+
+
+def test_una_ruta_de_empresa_con_tva_y_with_company(cuenta):
+    with con_violaciones():
+        c = cuenta.with_company(EMPRESA).general.retrieve_company()
+        doc = cuenta.with_company(EMPRESA).invoices.create_invoice(invoice_input=ejemplo("createInvoice"))
+    assert c.object == "company" and doc.object == "invoice"
+
+
+def test_company_exists_contra_prism_es_conflicterror_con_la_empresa(cuenta):
+    with pytest.raises(trevol.ConflictError) as e:
+        cuenta.account.create_account_company(account_company_input=ejemplo("createAccountCompany"), **prefer("code=409"))
+    assert e.value.code == "company_exists" and e.value.problem["company"]["id"].startswith("com_")
+
+
+def test_tva_sin_empresa_no_llega_a_prism():
+    with pytest.raises(trevol.ConfigurationError):
+        Trevol(TVA, base_url=URL, max_retries=0).general.retrieve_company()

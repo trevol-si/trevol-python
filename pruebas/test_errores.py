@@ -12,8 +12,8 @@ ESTADO = {"AuthenticationError": 401, "PermissionDeniedError": 403, "NotFoundErr
           "BalanceError": 402, "RateLimitError": 429, "DianUnavailableError": 503, "InternalServerError": 500}
 
 
-def test_cubre_los_30_code():
-    assert len(TODOS) == 40
+def test_cubre_los_43_code():
+    assert len(TODOS) == 43
 
 
 @pytest.mark.parametrize("clase,code", TODOS, ids=[c for _, c in TODOS])

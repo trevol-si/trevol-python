@@ -6,10 +6,10 @@ RADIAN ante la DIAN (Colombia). Documentación: <https://platform.trevol.si/docs
 > **In English.** Python SDK for the Trevol API (Colombian e-invoicing, DIAN). Python ≥ 3.10, typed (pydantic v2) models generated from the
 > OpenAPI spec (OpenAPI Generator), plus a thin hand-written layer: automatic `Idempotency-Key` (the same one on retries), retries with
 > exponential backoff honouring `Retry-After`, typed errors by problem+json `code`, environment inferred from the key prefix (`tvl_test_` =
-> DIAN test environment, `tvl_live_` = production), pinned `Trevol-Version`, Standard Webhooks signature verification, cursor pagination
+> DIAN test environment, `tvl_live_` = production; `tva_test_`/`tva_live_` account keys reach several companies with `company=`), pinned `Trevol-Version`, Standard Webhooks signature verification, cursor pagination
 > iterators and PDF/XML/ZIP downloads (as `bytes`). Docs are in Spanish like the API.
 
-**Versión 0.2.0** — API `2026-11-18`. Licencia MIT.
+**Versión 0.3.0** (sin publicar) — API `2026-11-18`. Licencia MIT.
 
 ## Instalación
 
@@ -90,7 +90,8 @@ No son errores ni se reintentan: se devuelven como el modelo de la respuesta. **
 Hasta 2 reintentos (3 intentos) con espera creciente (0,5 s, 1 s, 2 s… con tope de 8 s y un poco de azar) ante un error de red, 429, 500,
 502, 503, 504, un 409 `request_in_progress` o `previous_event_pending`, y todo problema que diga `retryable: true` (salvo el 402). Respeta
 `Retry-After`; si pide más de `max_retry_after` (60 s) no espera y lanza el error con `error.retry_after`. Las operaciones sin
-`Idempotency-Key` (crear un endpoint, `…/send`, `DELETE`) solo se reintentan con 429. Los 202 y los errores finales (400, 401, 402, 403, 404,
+`Idempotency-Key` (crear un endpoint, `…/send`, `DELETE`) y `create_account_company_api_key` (su token llega una sola vez) solo se
+reintentan con 429. Los 202 y los errores finales (400, 401, 402, 403, 404,
 422 y los 409 `invalid_state`, `external_id_in_use`, `duplicate_document`) **nunca** se reintentan. Los reintentos de `urllib3` están apagados:
 el SDK es el único que reintenta.
 
@@ -110,6 +111,31 @@ la versión que usabas: `Trevol(api_version="2026-10-22")`. Más en <https://pla
 rompe. Además: `APIConnectionError` (no hubo respuesta), `ConfigurationError` (mal uso, antes de llamar) y `WebhookVerificationError`.
 Cada error tiene `status`, `code`, `type`, `title`, `detail`, `request_id`, `retryable`, `retry_after`, `errors`, `idempotency_key`,
 `problem` (el cuerpo completo) y `headers` (los de la respuesta). Ninguno incluye tu llave (ni su `repr`, ni su traceback).
+
+### Llave de administración
+
+Si llevas varias empresas en una cuenta (un software contable, un integrador), una llave de administración (`tva_test_…` o `tva_live_…`,
+la crea el titular de la cuenta en <https://platform.trevol.si/administracion>) sirve para todas: `trevol.account` da de alta empresas, crea y revoca sus llaves `tvl_` y lista lo
+emitido, lo recibido y los eventos RADIAN de la cuenta. Para llamar a las rutas de una empresa (facturar, consultar…) indica cuál con
+`company=` o con `with_company`; el SDK manda `Trevol-Company` y `Trevol-Environment` (el entorno sale del prefijo, como siempre).
+
+```python
+cuenta = Trevol(os.environ["TREVOL_ACCOUNT_KEY"])          # tva_live_… → cuenta.key_type == "account"
+
+for e in cuenta.paginate(lambda cursor: cuenta.account.list_account_companies(status="enabled", starting_after=cursor)):
+    print(e.id, e.nit, e.name)
+
+andes = cuenta.with_company("com_3f0c1a2b3f0c1a2b3f0c1a2b3f0c1a2b")   # comparte la conexión; o Trevol(llave, company="com_…")
+factura = andes.invoices.create_invoice(invoice_input=entrada, idempotency_key="VENTA-2026-000123")  # entrada: como en «Uso»
+```
+
+Una ruta de empresa sin empresa lanza `ConfigurationError` antes de llamar, igual que `account` con una llave `tvl_` o `company` con una
+llave `tvl_` (esa ya es de una empresa). Con una `tvl_`, el SDK nunca manda `Trevol-Company` ni `Trevol-Environment`.
+
+`create_account_company_api_key` devuelve el token (`tvl_test_…` o `tvl_live_…`) una sola vez: guárdalo apenas llegue. Si repites la
+llamada con la misma `Idempotency-Key`, la respuesta trae la misma llave con `token` en `None` (y `Idempotent-Replayed: true`). Por eso
+el SDK no reintenta esa operación ante un 5xx ni ante un fallo de red. Si perdiste el token, revoca esa llave
+(`revoke_account_company_api_key`) y crea otra.
 
 ### Webhooks
 
@@ -147,7 +173,8 @@ Cada método acepta `_headers={...}` (se mezcla con las del SDK) y `_request_tim
 
 ```python
 Trevol(
-    api_key,
+    api_key,                    # tvl_test_…, tvl_live_…, tva_test_… o tva_live_…
+    company=None,               # solo con tva_: el com_… de la empresa (o trevol.with_company("com_…"))
     api_version="2026-11-18",   # Trevol-Version en cada petición
     max_retries=2,              # 0 los apaga
     timeout=65.0,               # segundos por intento
@@ -169,7 +196,8 @@ Trevol(
   `pruebas/datos/`); `TREVOL_PRISM_URL=http://127.0.0.1:4010 pytest pruebas/prism pruebas/fragmentos` contra un servidor simulado
   (`npx @stoplight/prism-cli mock pruebas/datos/openapi.json -p 4010`) que valida cada petición contra la especificación, y que además corre
   como programa cada fragmento de código de la documentación.
-- `python pruebas/humo/humo.py` es la prueba de humo **real** (solo con una llave `tvl_test_`; no emite documentos).
+- `python pruebas/humo/humo.py` es la prueba de humo **real** (solo con una llave `tvl_test_`; con `TREVOL_HUMO_EMITIR=1` emite una
+  factura en habilitación; con `TREVOL_HUMO_ADMIN_KEY=tva_test_…` además hace lecturas con una llave de administración).
 
 ## Licencia
 
