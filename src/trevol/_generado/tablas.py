@@ -22,7 +22,7 @@ from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 API_VERSION = "2026-11-18"
 
 # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key. solo_429: el resto.

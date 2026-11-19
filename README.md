@@ -9,7 +9,7 @@ RADIAN ante la DIAN (Colombia). Documentación: <https://platform.trevol.si/docs
 > DIAN test environment, `tvl_live_` = production), pinned `Trevol-Version`, Standard Webhooks signature verification, cursor pagination
 > iterators and PDF/XML/ZIP downloads (as `bytes`). Docs are in Spanish like the API.
 
-**Versión 0.1.0** — API `2026-10-22`. Licencia MIT.
+**Versión 0.2.0** — API `2026-11-18`. Licencia MIT.
 
 ## Instalación
 
@@ -96,9 +96,10 @@ el SDK es el único que reintenta.
 
 ### La versión de la API
 
-El SDK fija `Trevol-Version: 2026-10-22` en cada petición. **Ojo:** una llave creada con la versión `2026-10-21` que empiece a usar este SDK
-pasa a `2026-10-22` (el encabezado manda): recibe `202 processing` donde antes recibía `503`. Si todavía no quieres ese cambio:
-`Trevol(api_version="2026-10-21")`. Más en <https://platform.trevol.si/docs/versiones>.
+El SDK fija `Trevol-Version: 2026-11-18` en cada petición. **Ojo:** una llave de una versión anterior que empiece a usar este SDK
+pasa a `2026-11-18` (el encabezado manda): un `422 validation_error` trae todos los problemas de los datos juntos en `errors`, no solo el
+primero, y si la llave estaba en `2026-10-21`, recibe `202 processing` donde antes recibía `503`. Si todavía no quieres ese cambio, fija
+la versión que usabas: `Trevol(api_version="2026-10-22")`. Más en <https://platform.trevol.si/docs/versiones>.
 
 ### Errores tipados
 
@@ -147,7 +148,7 @@ Cada método acepta `_headers={...}` (se mezcla con las del SDK) y `_request_tim
 ```python
 Trevol(
     api_key,
-    api_version="2026-10-22",   # Trevol-Version en cada petición
+    api_version="2026-11-18",   # Trevol-Version en cada petición
     max_retries=2,              # 0 los apaga
     timeout=65.0,               # segundos por intento
     max_retry_after=60.0,       # segundos
