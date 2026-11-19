@@ -9,7 +9,7 @@ RADIAN ante la DIAN (Colombia). Documentación: <https://platform.trevol.si/docs
 > DIAN test environment, `tvl_live_` = production; `tva_test_`/`tva_live_` account keys reach several companies with `company=`), pinned `Trevol-Version`, Standard Webhooks signature verification, cursor pagination
 > iterators and PDF/XML/ZIP downloads (as `bytes`). Docs are in Spanish like the API.
 
-**Versión 0.3.0** — API `2026-11-18`. Licencia MIT.
+**Versión 0.3.1** — API `2026-11-18`. Licencia MIT.
 
 ## Instalación
 

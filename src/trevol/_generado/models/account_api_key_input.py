@@ -28,7 +28,7 @@ class AccountApiKeyInput(BaseModel):
     La llave `tvl_` que se crea, en el ambiente de la llave de administración.
     """ # noqa: E501
     name: StrictStr = Field(description="Para reconocerla (el software o el equipo que la usa).")
-    permissions: StrictStr = Field(description="`read`: solo lee; `write`: emite y lee. Una de escritura de producción, por ahora, se crea en la app.")
+    permissions: StrictStr = Field(description="`read`: solo lee; `write`: emite y lee.")
     allowed_ips: Optional[List[StrictStr]] = Field(default=None, description="Hasta 10 direcciones IP o redes CIDR desde donde sirve (opcional).")
     customers_read: Optional[StrictBool] = Field(default=False, description="Con el permiso `customers:read` (los datos personales de los clientes). Solo si tu llave de administración lo tiene.")
     additional_properties: Dict[str, Any] = {}
