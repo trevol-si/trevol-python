@@ -26,6 +26,7 @@ from trevol._generado.models.delivery_terms import DeliveryTerms
 from trevol._generado.models.interoperability import Interoperability
 from trevol._generado.models.invoice_contingency_input import InvoiceContingencyInput
 from trevol._generado.models.item_input import ItemInput
+from trevol._generado.models.numbering import Numbering
 from trevol._generado.models.payment import Payment
 from trevol._generado.models.period import Period
 from trevol._generado.models.prepayment import Prepayment
@@ -60,8 +61,10 @@ class InvoiceInput(BaseModel):
     due_diligence: Optional[StrictStr] = Field(default=None, description="Debida diligencia (tabla 18.3: \"01\"–\"04\"). Obligatoria en la compra y venta de divisas (15/16) y prohibida en los demás tipos de operación.")
     interoperability: Optional[Interoperability] = Field(default=None, description="Grupo de interoperabilidad (Suplemento H). Obligatorio con `operation_type` \"SS-CUFE\".")
     contingency: Optional[InvoiceContingencyInput] = Field(default=None, description="La transcripción (03) de una factura de papel: su número y fecha. La numeración sale del prefijo del papel.")
+    numbering: Optional[Numbering] = None
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El diseño del PDF de este documento (`pdd_…` o `classic`); gana al de la numeración y al predeterminado. `null` es lo mismo que no mandarlo. Guía: Diseño del PDF.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency"]
+    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "numbering", "pdf_design_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -155,6 +158,9 @@ class InvoiceInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of contingency
         if self.contingency:
             _dict['contingency'] = self.contingency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of numbering
+        if self.numbering:
+            _dict['numbering'] = self.numbering.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -164,6 +170,11 @@ class InvoiceInput(BaseModel):
         # and model_fields_set contains the field
         if self.rounding is None and "rounding" in self.model_fields_set:
             _dict['rounding'] = None
+
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
 
         return _dict
 
@@ -196,7 +207,9 @@ class InvoiceInput(BaseModel):
             "shipment": Shipment.from_dict(obj["shipment"]) if obj.get("shipment") is not None else None,
             "due_diligence": obj.get("due_diligence"),
             "interoperability": Interoperability.from_dict(obj["interoperability"]) if obj.get("interoperability") is not None else None,
-            "contingency": InvoiceContingencyInput.from_dict(obj["contingency"]) if obj.get("contingency") is not None else None
+            "contingency": InvoiceContingencyInput.from_dict(obj["contingency"]) if obj.get("contingency") is not None else None,
+            "numbering": Numbering.from_dict(obj["numbering"]) if obj.get("numbering") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

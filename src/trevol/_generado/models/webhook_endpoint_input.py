@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,8 +30,9 @@ class WebhookEndpointInput(BaseModel):
     url: StrictStr = Field(description="https:// con un nombre de dominio (no una IP), sin usuario ni clave, puerto 443 o 1024–65535. En cada intento se resuelve el nombre y se rechaza toda dirección privada o local.")
     description: Optional[StrictStr] = None
     events: List[StrictStr] = Field(description="Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe.")
+    follow_latest_catalog: Optional[StrictBool] = Field(default=None, description="Solo con `events: [\"*\"]` (si no, 422 en `/follow_latest_catalog`): el endpoint sigue el catálogo más nuevo. Cambiar a una lista explícita lo apaga.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["url", "description", "events"]
+    __properties: ClassVar[List[str]] = ["url", "description", "events", "follow_latest_catalog"]
 
     @field_validator('events')
     def events_validate_enum(cls, value):
@@ -106,7 +107,8 @@ class WebhookEndpointInput(BaseModel):
         _obj = cls.model_validate({
             "url": obj.get("url"),
             "description": obj.get("description"),
-            "events": obj.get("events")
+            "events": obj.get("events"),
+            "follow_latest_catalog": obj.get("follow_latest_catalog")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -25,6 +25,7 @@ from trevol._generado.models.customer import Customer
 from trevol._generado.models.delivery_terms import DeliveryTerms
 from trevol._generado.models.interoperability import Interoperability
 from trevol._generado.models.item_input import ItemInput
+from trevol._generado.models.numbering import Numbering
 from trevol._generado.models.payment import Payment
 from trevol._generado.models.period import Period
 from trevol._generado.models.prepayment import Prepayment
@@ -37,7 +38,7 @@ from pydantic_core import to_jsonable_python
 
 class InvoiceBatchInvoiceInput(BaseModel):
     """
-    El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) más su `idempotency_key`. Sin `contingency` (la 03 va sola).
+    El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) más su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
     """ # noqa: E501
     idempotency_key: StrictStr = Field(description="La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.")
     external_id: Optional[StrictStr] = None
@@ -59,8 +60,10 @@ class InvoiceBatchInvoiceInput(BaseModel):
     shipment: Optional[Shipment] = None
     due_diligence: Optional[StrictStr] = None
     interoperability: Optional[Interoperability] = None
+    numbering: Optional[Numbering] = None
+    pdf_design_id: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["idempotency_key", "external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability"]
+    __properties: ClassVar[List[str]] = ["idempotency_key", "external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "numbering", "pdf_design_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -151,6 +154,9 @@ class InvoiceBatchInvoiceInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of interoperability
         if self.interoperability:
             _dict['interoperability'] = self.interoperability.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of numbering
+        if self.numbering:
+            _dict['numbering'] = self.numbering.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -160,6 +166,11 @@ class InvoiceBatchInvoiceInput(BaseModel):
         # and model_fields_set contains the field
         if self.rounding is None and "rounding" in self.model_fields_set:
             _dict['rounding'] = None
+
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
 
         return _dict
 
@@ -192,7 +203,9 @@ class InvoiceBatchInvoiceInput(BaseModel):
             "delivery_terms": DeliveryTerms.from_dict(obj["delivery_terms"]) if obj.get("delivery_terms") is not None else None,
             "shipment": Shipment.from_dict(obj["shipment"]) if obj.get("shipment") is not None else None,
             "due_diligence": obj.get("due_diligence"),
-            "interoperability": Interoperability.from_dict(obj["interoperability"]) if obj.get("interoperability") is not None else None
+            "interoperability": Interoperability.from_dict(obj["interoperability"]) if obj.get("interoperability") is not None else None,
+            "numbering": Numbering.from_dict(obj["numbering"]) if obj.get("numbering") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

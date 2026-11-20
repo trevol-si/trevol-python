@@ -3,6 +3,8 @@
 # import apis into api package
 from trevol._generado.api.account_api import AccountApi
 from trevol._generado.api.balance_api import BalanceApi
+from trevol._generado.api.catalogs_api import CatalogsApi
+from trevol._generado.api.company_settings_api import CompanySettingsApi
 from trevol._generado.api.credit_notes_api import CreditNotesApi
 from trevol._generado.api.customers_api import CustomersApi
 from trevol._generado.api.debit_notes_api import DebitNotesApi
@@ -20,6 +22,8 @@ from trevol._generado.api.numbering_requests_api import NumberingRequestsApi
 from trevol._generado.api.paper_numbering_ranges_api import PaperNumberingRangesApi
 from trevol._generado.api.payroll_adjustments_api import PayrollAdjustmentsApi
 from trevol._generado.api.payrolls_api import PayrollsApi
+from trevol._generado.api.pdf_designs_api import PdfDesignsApi
+from trevol._generado.api.pdf_templates_api import PdfTemplatesApi
 from trevol._generado.api.products_api import ProductsApi
 from trevol._generado.api.radian_events_api import RadianEventsApi
 from trevol._generado.api.radian_status_api import RadianStatusApi

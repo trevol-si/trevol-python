@@ -18,6 +18,8 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictBytes, StrictInt, StrictStr, field_validator
 from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
+from trevol._generado.models.email_resend import EmailResend
+from trevol._generado.models.email_resend_request import EmailResendRequest
 from trevol._generado.models.equivalent_document import EquivalentDocument
 from trevol._generado.models.equivalent_document_input import EquivalentDocumentInput
 from trevol._generado.models.equivalent_document_list import EquivalentDocumentList
@@ -106,6 +108,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -184,6 +187,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -262,6 +266,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -420,6 +425,7 @@ class EquivalentDocumentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -498,6 +504,7 @@ class EquivalentDocumentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -576,6 +583,7 @@ class EquivalentDocumentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -721,6 +729,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -789,6 +798,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -857,6 +867,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1745,6 +1756,8 @@ class EquivalentDocumentsApi:
         created_from: Optional[StrictStr] = None,
         created_to: Optional[StrictStr] = None,
         document_type: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1776,6 +1789,10 @@ class EquivalentDocumentsApi:
         :type created_to: str
         :param document_type:
         :type document_type: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1806,6 +1823,8 @@ class EquivalentDocumentsApi:
             created_from=created_from,
             created_to=created_to,
             document_type=document_type,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1814,6 +1833,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocumentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1837,6 +1857,8 @@ class EquivalentDocumentsApi:
         created_from: Optional[StrictStr] = None,
         created_to: Optional[StrictStr] = None,
         document_type: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1868,6 +1890,10 @@ class EquivalentDocumentsApi:
         :type created_to: str
         :param document_type:
         :type document_type: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1898,6 +1924,8 @@ class EquivalentDocumentsApi:
             created_from=created_from,
             created_to=created_to,
             document_type=document_type,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1906,6 +1934,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocumentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1929,6 +1958,8 @@ class EquivalentDocumentsApi:
         created_from: Optional[StrictStr] = None,
         created_to: Optional[StrictStr] = None,
         document_type: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1960,6 +1991,10 @@ class EquivalentDocumentsApi:
         :type created_to: str
         :param document_type:
         :type document_type: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1990,6 +2025,8 @@ class EquivalentDocumentsApi:
             created_from=created_from,
             created_to=created_to,
             document_type=document_type,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1998,6 +2035,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocumentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2016,6 +2054,8 @@ class EquivalentDocumentsApi:
         created_from,
         created_to,
         document_type,
+        number,
+        prefix,
         _request_auth,
         _content_type,
         _headers,
@@ -2065,6 +2105,14 @@ class EquivalentDocumentsApi:
         if document_type is not None:
             
             _query_params.append(('document_type', document_type))
+            
+        if number is not None:
+            
+            _query_params.append(('number', number))
+            
+        if prefix is not None:
+            
+            _query_params.append(('prefix', prefix))
             
         # process the header parameters
         # process the form parameters
@@ -2159,6 +2207,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2227,6 +2276,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2295,6 +2345,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2437,6 +2488,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocument",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2505,6 +2557,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocument",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2573,6 +2626,7 @@ class EquivalentDocumentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "EquivalentDocument",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2704,6 +2758,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2774,6 +2829,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2844,6 +2900,7 @@ class EquivalentDocumentsApi:
             '200': "EquivalentDocument",
             '202': "EquivalentDocument",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2903,6 +2960,329 @@ class EquivalentDocumentsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/equivalent_documents/{id}/send',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def send_equivalent_document_email(
+        self,
+        id: StrictStr,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        email_resend_request: Optional[EmailResendRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> EmailResend:
+        """Reenviar el correo de un documento equivalente
+
+        Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).  `Idempotency-Key` obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :type idempotency_key: str
+        :param email_resend_request:
+        :type email_resend_request: EmailResendRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._send_equivalent_document_email_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            email_resend_request=email_resend_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "EmailResend",
+            '403': "Problem",
+            '409': "Problem",
+            '422': "Problem",
+            '429': "Problem",
+            '503': "Problem",
+            'default': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def send_equivalent_document_email_with_http_info(
+        self,
+        id: StrictStr,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        email_resend_request: Optional[EmailResendRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[EmailResend]:
+        """Reenviar el correo de un documento equivalente
+
+        Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).  `Idempotency-Key` obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :type idempotency_key: str
+        :param email_resend_request:
+        :type email_resend_request: EmailResendRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._send_equivalent_document_email_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            email_resend_request=email_resend_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "EmailResend",
+            '403': "Problem",
+            '409': "Problem",
+            '422': "Problem",
+            '429': "Problem",
+            '503': "Problem",
+            'default': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def send_equivalent_document_email_without_preload_content(
+        self,
+        id: StrictStr,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        email_resend_request: Optional[EmailResendRequest] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Reenviar el correo de un documento equivalente
+
+        Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (`customer.email`); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con `to` (de 1 a 3 direcciones; solo producción y solo con el permiso `customers:read`, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 `invalid_state` con `reason: delivery_pending` y `Retry-After`; si ya no está programada, `delivery_incomplete`, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 `email_suppressed`). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con `limit: \"email_resend\"` y `Retry-After` hasta la medianoche (hora de Colombia).  `Idempotency-Key` obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en `delivery.email_resends` del documento (`last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); `delivery.status` y `delivery.email` siguen hablando del correo original. Sin `customers:read`, las direcciones salen en `null`.
+
+        :param id: (required)
+        :type id: str
+        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :type idempotency_key: str
+        :param email_resend_request:
+        :type email_resend_request: EmailResendRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._send_equivalent_document_email_serialize(
+            id=id,
+            idempotency_key=idempotency_key,
+            email_resend_request=email_resend_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "EmailResend",
+            '403': "Problem",
+            '409': "Problem",
+            '422': "Problem",
+            '429': "Problem",
+            '503': "Problem",
+            'default': "Problem",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _send_equivalent_document_email_serialize(
+        self,
+        id,
+        idempotency_key,
+        email_resend_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
+        # process the form parameters
+        # process the body parameter
+        if email_resend_request is not None:
+            _body_params = email_resend_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json', 
+                    'application/problem+json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'llave'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/equivalent_documents/{id}/email',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -96,6 +96,7 @@ class RadianStatusApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -168,6 +169,7 @@ class RadianStatusApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -240,6 +242,7 @@ class RadianStatusApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(

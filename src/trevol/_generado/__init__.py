@@ -14,12 +14,14 @@
 """  # noqa: E501
 
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 
 # Define package exports
 __all__ = [
     "AccountApi",
     "BalanceApi",
+    "CatalogsApi",
+    "CompanySettingsApi",
     "CreditNotesApi",
     "CustomersApi",
     "DebitNotesApi",
@@ -37,6 +39,8 @@ __all__ = [
     "PaperNumberingRangesApi",
     "PayrollAdjustmentsApi",
     "PayrollsApi",
+    "PdfDesignsApi",
+    "PdfTemplatesApi",
     "ProductsApi",
     "RadianEventsApi",
     "RadianStatusApi",
@@ -110,8 +114,16 @@ __all__ = [
     "CertificateEventData",
     "CinemaExtension",
     "CinemaScreening",
+    "CodeList",
+    "CodeListEntry",
+    "CodeListEntryList",
+    "CodeListList",
+    "CodeListRates",
     "Company",
     "CompanyKey",
+    "CompanyLogo",
+    "CompanyLogoDeleted",
+    "CompanyLogoInput",
     "CompanyNumbering",
     "Consumption",
     "ConsumptionAdjustment",
@@ -125,6 +137,7 @@ __all__ = [
     "DeletedObject",
     "Delivery",
     "DeliveryEmail",
+    "DeliveryEmailResends",
     "DeliveryTerms",
     "DianCounterpart",
     "DianDocument",
@@ -146,6 +159,10 @@ __all__ = [
     "DocumentTotalsItem",
     "DocumentTotalsTax",
     "DocumentTotalsWithholding",
+    "EmailResend",
+    "EmailResendDelivery",
+    "EmailResendRequest",
+    "EmailResendSummary",
     "EquivalentAdjustmentItem",
     "EquivalentAdjustmentItemInput",
     "EquivalentDocument",
@@ -281,6 +298,15 @@ __all__ = [
     "PayrollUnpaidPeriod",
     "PayrollVacation",
     "PayrollWorkplace",
+    "PdfDesign",
+    "PdfDesignApplied",
+    "PdfDesignInput",
+    "PdfDesignList",
+    "PdfDesignUpdate",
+    "PdfSettings",
+    "PdfSettingsUpdate",
+    "PdfTemplate",
+    "PdfTemplateList",
     "Period",
     "PhysicalDocument",
     "Pos",
@@ -288,9 +314,11 @@ __all__ = [
     "PosRegister",
     "Prepayment",
     "Preview",
+    "PreviewNumbering",
     "Problem",
     "ProblemCurrentSoftware",
     "ProblemError",
+    "ProblemFinding",
     "ProductList",
     "PublicServicesExtension",
     "RadianEvent",
@@ -373,6 +401,8 @@ __all__ = [
 # import apis into sdk package
 from trevol._generado.api.account_api import AccountApi as AccountApi
 from trevol._generado.api.balance_api import BalanceApi as BalanceApi
+from trevol._generado.api.catalogs_api import CatalogsApi as CatalogsApi
+from trevol._generado.api.company_settings_api import CompanySettingsApi as CompanySettingsApi
 from trevol._generado.api.credit_notes_api import CreditNotesApi as CreditNotesApi
 from trevol._generado.api.customers_api import CustomersApi as CustomersApi
 from trevol._generado.api.debit_notes_api import DebitNotesApi as DebitNotesApi
@@ -390,6 +420,8 @@ from trevol._generado.api.numbering_requests_api import NumberingRequestsApi as 
 from trevol._generado.api.paper_numbering_ranges_api import PaperNumberingRangesApi as PaperNumberingRangesApi
 from trevol._generado.api.payroll_adjustments_api import PayrollAdjustmentsApi as PayrollAdjustmentsApi
 from trevol._generado.api.payrolls_api import PayrollsApi as PayrollsApi
+from trevol._generado.api.pdf_designs_api import PdfDesignsApi as PdfDesignsApi
+from trevol._generado.api.pdf_templates_api import PdfTemplatesApi as PdfTemplatesApi
 from trevol._generado.api.products_api import ProductsApi as ProductsApi
 from trevol._generado.api.radian_events_api import RadianEventsApi as RadianEventsApi
 from trevol._generado.api.radian_status_api import RadianStatusApi as RadianStatusApi
@@ -467,8 +499,16 @@ from trevol._generado.models.catalog_product_update import CatalogProductUpdate 
 from trevol._generado.models.certificate_event_data import CertificateEventData as CertificateEventData
 from trevol._generado.models.cinema_extension import CinemaExtension as CinemaExtension
 from trevol._generado.models.cinema_screening import CinemaScreening as CinemaScreening
+from trevol._generado.models.code_list import CodeList as CodeList
+from trevol._generado.models.code_list_entry import CodeListEntry as CodeListEntry
+from trevol._generado.models.code_list_entry_list import CodeListEntryList as CodeListEntryList
+from trevol._generado.models.code_list_list import CodeListList as CodeListList
+from trevol._generado.models.code_list_rates import CodeListRates as CodeListRates
 from trevol._generado.models.company import Company as Company
 from trevol._generado.models.company_key import CompanyKey as CompanyKey
+from trevol._generado.models.company_logo import CompanyLogo as CompanyLogo
+from trevol._generado.models.company_logo_deleted import CompanyLogoDeleted as CompanyLogoDeleted
+from trevol._generado.models.company_logo_input import CompanyLogoInput as CompanyLogoInput
 from trevol._generado.models.company_numbering import CompanyNumbering as CompanyNumbering
 from trevol._generado.models.consumption import Consumption as Consumption
 from trevol._generado.models.consumption_adjustment import ConsumptionAdjustment as ConsumptionAdjustment
@@ -482,6 +522,7 @@ from trevol._generado.models.debit_note_list import DebitNoteList as DebitNoteLi
 from trevol._generado.models.deleted_object import DeletedObject as DeletedObject
 from trevol._generado.models.delivery import Delivery as Delivery
 from trevol._generado.models.delivery_email import DeliveryEmail as DeliveryEmail
+from trevol._generado.models.delivery_email_resends import DeliveryEmailResends as DeliveryEmailResends
 from trevol._generado.models.delivery_terms import DeliveryTerms as DeliveryTerms
 from trevol._generado.models.dian_counterpart import DianCounterpart as DianCounterpart
 from trevol._generado.models.dian_document import DianDocument as DianDocument
@@ -503,6 +544,10 @@ from trevol._generado.models.document_totals_currency import DocumentTotalsCurre
 from trevol._generado.models.document_totals_item import DocumentTotalsItem as DocumentTotalsItem
 from trevol._generado.models.document_totals_tax import DocumentTotalsTax as DocumentTotalsTax
 from trevol._generado.models.document_totals_withholding import DocumentTotalsWithholding as DocumentTotalsWithholding
+from trevol._generado.models.email_resend import EmailResend as EmailResend
+from trevol._generado.models.email_resend_delivery import EmailResendDelivery as EmailResendDelivery
+from trevol._generado.models.email_resend_request import EmailResendRequest as EmailResendRequest
+from trevol._generado.models.email_resend_summary import EmailResendSummary as EmailResendSummary
 from trevol._generado.models.equivalent_adjustment_item import EquivalentAdjustmentItem as EquivalentAdjustmentItem
 from trevol._generado.models.equivalent_adjustment_item_input import EquivalentAdjustmentItemInput as EquivalentAdjustmentItemInput
 from trevol._generado.models.equivalent_document import EquivalentDocument as EquivalentDocument
@@ -638,6 +683,15 @@ from trevol._generado.models.payroll_transport import PayrollTransport as Payrol
 from trevol._generado.models.payroll_unpaid_period import PayrollUnpaidPeriod as PayrollUnpaidPeriod
 from trevol._generado.models.payroll_vacation import PayrollVacation as PayrollVacation
 from trevol._generado.models.payroll_workplace import PayrollWorkplace as PayrollWorkplace
+from trevol._generado.models.pdf_design import PdfDesign as PdfDesign
+from trevol._generado.models.pdf_design_applied import PdfDesignApplied as PdfDesignApplied
+from trevol._generado.models.pdf_design_input import PdfDesignInput as PdfDesignInput
+from trevol._generado.models.pdf_design_list import PdfDesignList as PdfDesignList
+from trevol._generado.models.pdf_design_update import PdfDesignUpdate as PdfDesignUpdate
+from trevol._generado.models.pdf_settings import PdfSettings as PdfSettings
+from trevol._generado.models.pdf_settings_update import PdfSettingsUpdate as PdfSettingsUpdate
+from trevol._generado.models.pdf_template import PdfTemplate as PdfTemplate
+from trevol._generado.models.pdf_template_list import PdfTemplateList as PdfTemplateList
 from trevol._generado.models.period import Period as Period
 from trevol._generado.models.physical_document import PhysicalDocument as PhysicalDocument
 from trevol._generado.models.pos import Pos as Pos
@@ -645,9 +699,11 @@ from trevol._generado.models.pos_buyer import PosBuyer as PosBuyer
 from trevol._generado.models.pos_register import PosRegister as PosRegister
 from trevol._generado.models.prepayment import Prepayment as Prepayment
 from trevol._generado.models.preview import Preview as Preview
+from trevol._generado.models.preview_numbering import PreviewNumbering as PreviewNumbering
 from trevol._generado.models.problem import Problem as Problem
 from trevol._generado.models.problem_current_software import ProblemCurrentSoftware as ProblemCurrentSoftware
 from trevol._generado.models.problem_error import ProblemError as ProblemError
+from trevol._generado.models.problem_finding import ProblemFinding as ProblemFinding
 from trevol._generado.models.product_list import ProductList as ProductList
 from trevol._generado.models.public_services_extension import PublicServicesExtension as PublicServicesExtension
 from trevol._generado.models.radian_event import RadianEvent as RadianEvent

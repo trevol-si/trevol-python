@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,10 +33,11 @@ class Event(BaseModel):
     type: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `invoice.accepted`, `invoice.rejected`, `invoice.error`, `invoice.delivered`, `invoice.email_bounced`, `invoice.email_failed`, `credit_note.accepted`, `credit_note.rejected`, `credit_note.error`, `credit_note.delivered`, `credit_note.email_bounced`, `credit_note.email_failed`, `debit_note.accepted`, `debit_note.rejected`, `debit_note.error`, `debit_note.delivered`, `debit_note.email_bounced`, `debit_note.email_failed`, `balance.low`, `numbering.low`, `numbering.expiring`, `certificate.expiring`, `support_document.accepted`, `support_document.rejected`, `support_document.error`, `support_document_adjustment.accepted`, `support_document_adjustment.rejected`, `support_document_adjustment.error`, `equivalent_document.accepted`, `equivalent_document.rejected`, `equivalent_document.error`, `equivalent_document.delivered`, `equivalent_document.email_bounced`, `equivalent_document.email_failed`, `equivalent_document_adjustment.accepted`, `equivalent_document_adjustment.rejected`, `equivalent_document_adjustment.error`, `equivalent_document_adjustment.delivered`, `equivalent_document_adjustment.email_bounced`, `equivalent_document_adjustment.email_failed`, `payroll.accepted`, `payroll.rejected`, `payroll.error`, `payroll_adjustment.accepted`, `payroll_adjustment.rejected`, `payroll_adjustment.error`, `radian_event.accepted`, `radian_event.rejected`, `radian_event.error`, `invoice.contingency`, `invoice_batch.completed`, `dian_document.received`, `dian_sync.completed`, `dian_sync.failed`, `numbering_request.ready`, `numbering_request.failed`, `numbering_request.canceled`, `numbering_request.action_required`, `numbering_range.associated`, `numbering_range.association_failed`, `customer.created`, `customer.updated`, `customer.deactivated`, `product.created`, `product.updated`, `product.deactivated`, `numbering_range.exhausted`, `report.ready`, `report.failed`, `webhook.test`.")
     timestamp: Optional[datetime] = Field(default=None, description="UTC.")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.")
     api_version: Optional[StrictStr] = Field(default=None, description="La versión del formato de los eventos (hoy `2026-10-22`), la misma para todas las llaves: el resumen del documento no cambia con la versión de la llave.")
     data: Optional[Dict[str, Any]] = Field(default=None, description="Los datos del evento, según su `type` (ver el esquema de cada tipo).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "type", "timestamp", "environment", "api_version", "data"]
+    __properties: ClassVar[List[str]] = ["id", "object", "type", "timestamp", "environment", "simulated", "api_version", "data"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,7 @@ class Event(BaseModel):
             "type": obj.get("type"),
             "timestamp": obj.get("timestamp"),
             "environment": obj.get("environment"),
+            "simulated": obj.get("simulated"),
             "api_version": obj.get("api_version"),
             "data": obj.get("data")
         })

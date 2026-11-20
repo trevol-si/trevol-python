@@ -34,6 +34,10 @@ from trevol._generado.api.products_api import ProductsApi
 from trevol._generado.api.radian_status_api import RadianStatusApi
 from trevol._generado.api.report_runs_api import ReportRunsApi
 from trevol._generado.api.reports_api import ReportsApi
+from trevol._generado.api.catalogs_api import CatalogsApi
+from trevol._generado.api.company_settings_api import CompanySettingsApi
+from trevol._generado.api.pdf_designs_api import PdfDesignsApi
+from trevol._generado.api.pdf_templates_api import PdfTemplatesApi
 from trevol._generado.tablas import API_VERSION, VERSION
 
 from .errores import ConfigurationError
@@ -140,6 +144,11 @@ class Trevol:
         self.radian_status = RadianStatusApi(cliente)
         self.report_runs = ReportRunsApi(cliente)
         self.reports = ReportsApi(cliente)
+        # 0.4.0: las listas de valores y el diseño del PDF (plantillas, diseños, ajustes y logo de la empresa).
+        self.catalogs = CatalogsApi(cliente)
+        self.company_settings = CompanySettingsApi(cliente)
+        self.pdf_designs = PdfDesignsApi(cliente)
+        self.pdf_templates = PdfTemplatesApi(cliente)
 
     @property
     def key_type(self) -> TipoDeLlave:

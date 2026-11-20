@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,7 +27,7 @@ class DocumentTotalsItem(BaseModel):
     """
     DocumentTotalsItem
     """ # noqa: E501
-    gross: Optional[StrictStr] = None
+    gross: Optional[StrictStr] = Field(default=None, description="Cantidad × precio SIN impuestos.")
     discount: Optional[StrictStr] = None
     line_extension: Optional[StrictStr] = None
     charge: Optional[StrictStr] = None

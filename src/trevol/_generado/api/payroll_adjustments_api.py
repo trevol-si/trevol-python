@@ -106,6 +106,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -184,6 +185,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -262,6 +264,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -420,6 +423,7 @@ class PayrollAdjustmentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -498,6 +502,7 @@ class PayrollAdjustmentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -576,6 +581,7 @@ class PayrollAdjustmentsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -721,6 +727,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -789,6 +796,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -857,6 +865,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -986,6 +995,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1054,6 +1064,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1122,6 +1133,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1251,6 +1263,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1319,6 +1332,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1387,6 +1401,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1473,6 +1488,8 @@ class PayrollAdjustmentsApi:
         employee_code: Optional[StrictStr] = None,
         period_end_from: Optional[StrictStr] = None,
         period_end_to: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1508,6 +1525,10 @@ class PayrollAdjustmentsApi:
         :type period_end_from: str
         :param period_end_to:
         :type period_end_to: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1540,6 +1561,8 @@ class PayrollAdjustmentsApi:
             employee_code=employee_code,
             period_end_from=period_end_from,
             period_end_to=period_end_to,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1548,6 +1571,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustmentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1573,6 +1597,8 @@ class PayrollAdjustmentsApi:
         employee_code: Optional[StrictStr] = None,
         period_end_from: Optional[StrictStr] = None,
         period_end_to: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1608,6 +1634,10 @@ class PayrollAdjustmentsApi:
         :type period_end_from: str
         :param period_end_to:
         :type period_end_to: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1640,6 +1670,8 @@ class PayrollAdjustmentsApi:
             employee_code=employee_code,
             period_end_from=period_end_from,
             period_end_to=period_end_to,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1648,6 +1680,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustmentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1673,6 +1706,8 @@ class PayrollAdjustmentsApi:
         employee_code: Optional[StrictStr] = None,
         period_end_from: Optional[StrictStr] = None,
         period_end_to: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1708,6 +1743,10 @@ class PayrollAdjustmentsApi:
         :type period_end_from: str
         :param period_end_to:
         :type period_end_to: str
+        :param number: El número completo exacto, como sale en `number` (p. ej. `SETP990000123`; sin prefijo, solo el consecutivo), sin ceros a la izquierda, espacios ni guiones. Puede traer más de un documento.
+        :type number: str
+        :param prefix: El prefijo exacto, como sale en `prefix`. Solo, lista una numeración; con `number`, quita la ambigüedad.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1740,6 +1779,8 @@ class PayrollAdjustmentsApi:
             employee_code=employee_code,
             period_end_from=period_end_from,
             period_end_to=period_end_to,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1748,6 +1789,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustmentList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1768,6 +1810,8 @@ class PayrollAdjustmentsApi:
         employee_code,
         period_end_from,
         period_end_to,
+        number,
+        prefix,
         _request_auth,
         _content_type,
         _headers,
@@ -1825,6 +1869,14 @@ class PayrollAdjustmentsApi:
         if period_end_to is not None:
             
             _query_params.append(('period_end_to', period_end_to))
+            
+        if number is not None:
+            
+            _query_params.append(('number', number))
+            
+        if prefix is not None:
+            
+            _query_params.append(('prefix', prefix))
             
         # process the header parameters
         # process the form parameters
@@ -1919,6 +1971,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1987,6 +2040,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2055,6 +2109,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Preview",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2197,6 +2252,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustment",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2265,6 +2321,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustment",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2333,6 +2390,7 @@ class PayrollAdjustmentsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PayrollAdjustment",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2464,6 +2522,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2534,6 +2593,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -2604,6 +2664,7 @@ class PayrollAdjustmentsApi:
             '200': "PayrollAdjustment",
             '202': "PayrollAdjustment",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(

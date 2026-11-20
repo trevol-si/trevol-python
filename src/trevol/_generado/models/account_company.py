@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.account_company_api_key_counts import AccountCompanyApiKeyCounts
 from trevol._generado.models.account_company_onboarding import AccountCompanyOnboarding
@@ -32,6 +32,7 @@ class AccountCompany(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = None
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `company`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad. En la empresa de `/v1/account/companies`: solo la ve una llave de administración de pruebas (`tva_test_…`); para una de producción no existe.")
     nit: Optional[StrictStr] = Field(default=None, description="El NIT, sin DV.")
     check_digit: Optional[StrictStr] = Field(default=None, description="El dígito de verificación del NIT (como texto).")
     name: Optional[StrictStr] = Field(default=None, description="La razón social.")
@@ -44,7 +45,7 @@ class AccountCompany(BaseModel):
     onboarding_url: Optional[StrictStr] = Field(default=None, description="Donde la empresa termina la vinculación con la DIAN, en la app.")
     api_keys: Optional[AccountCompanyApiKeyCounts] = Field(default=None, description="Cuántas llaves `tvl_` activas tiene, por ambiente.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "nit", "check_digit", "name", "trade_name", "status", "onboarding", "emission_environment", "created_at", "enabled_at", "onboarding_url", "api_keys"]
+    __properties: ClassVar[List[str]] = ["id", "object", "simulated", "nit", "check_digit", "name", "trade_name", "status", "onboarding", "emission_environment", "created_at", "enabled_at", "onboarding_url", "api_keys"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -137,6 +138,7 @@ class AccountCompany(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "object": obj.get("object"),
+            "simulated": obj.get("simulated"),
             "nit": obj.get("nit"),
             "check_digit": obj.get("check_digit"),
             "name": obj.get("name"),

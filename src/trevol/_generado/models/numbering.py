@@ -27,7 +27,7 @@ class Numbering(BaseModel):
     """
     Numbering
     """ # noqa: E501
-    prefix: StrictStr = Field(description="Prefijo de la resolución POS o de documento soporte que numera (el de `GET /v1/company` → `capabilities.equivalent_documents.pos_numbering` o `capabilities.support_documents.numbering`).")
+    prefix: StrictStr = Field(description="Prefijo de la numeración (1 a 4 letras o dígitos, sin distinguir mayúsculas). Factura: una con `usable: true` en GET /v1/numbering_ranges (sin él, la predeterminada); POS y DS: GET /v1/company.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["prefix"]
 

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,15 +34,16 @@ class WebhookEndpoint(BaseModel):
     url: Optional[StrictStr] = Field(default=None, description="La URL completa solo la ven las llaves de escritura; las de lectura ven el esquema y el host (el camino va enmascarado: a veces es un secreto).")
     description: Optional[StrictStr] = None
     events: Optional[List[StrictStr]] = Field(default=None, description="Eventos del catálogo (69 tipos, hasta 100 en la lista), o [\"*\"] para todos (no se mezcla). Solo existen en producción (llaves live): `balance.low`, `numbering.low`, `numbering.expiring`, `dian_sync.completed`, `dian_sync.failed`, `numbering_range.exhausted`. `webhook.test` no se suscribe.")
-    catalog_version: Optional[StrictInt] = Field(default=None, description="Qué catálogo recibe con `[\"*\"]`: `1` = el de la fase 2 (facturas, notas, saldo, numeración y certificado); `2` = también documento soporte, documento equivalente, nómina y eventos RADIAN; `3` = también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; `4` = también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH `events`); los nuevos nacen en 4. Una lista explícita siempre recibe lo que pide.")
+    catalog_version: Optional[StrictInt] = Field(default=None, description="Qué catálogo recibe con `[\"*\"]`: `1` = el de la fase 2 (facturas, notas, saldo, numeración y certificado); `2` = también documento soporte, documento equivalente, nómina y eventos RADIAN; `3` = también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; `4` = también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH `events`) o actives `follow_latest_catalog`; los nuevos nacen en 4. Una lista explícita siempre recibe lo que pide.")
     status: Optional[StrictStr] = Field(default=None, description="`paused`: lo pausaste tú. `disabled`: lo desactivó Trevol por fallos sostenidos (10 seguidos durante 5 días) o porque se revocó la llave que lo creó o lo cambió; se reactiva con PATCH status=enabled. Valores conocidos: `enabled`, `paused`, `disabled`.")
     disabled_reason: Optional[StrictStr] = Field(default=None, description="`sustained_failures`: fallos sostenidos. `api_key_revoked`: se revocó la llave que lo creó o le cambió la URL, los eventos o el secreto; revísalo antes de reactivarlo. Valores conocidos: `sustained_failures`, `api_key_revoked`.")
+    follow_latest_catalog: Optional[StrictBool] = Field(default=None, description="Con `events: [\"*\"]`, recibe el catálogo más nuevo sin volver a guardar la lista (y `catalog_version` dice ese catálogo). Por defecto false: un `[\"*\"]` se queda en el catálogo con que se guardó. Tu receptor tiene que ignorar los tipos que no conoce.")
     secret_rotated_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     secret: Optional[StrictStr] = Field(default=None, description="SOLO al crear o rotar, una única vez: guárdalo. Verifica cada entrega con él (Standard Webhooks).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "url", "description", "events", "catalog_version", "status", "disabled_reason", "secret_rotated_at", "created_at", "updated_at", "secret"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "url", "description", "events", "catalog_version", "status", "disabled_reason", "follow_latest_catalog", "secret_rotated_at", "created_at", "updated_at", "secret"]
 
     @field_validator('catalog_version')
     def catalog_version_validate_enum(cls, value):
@@ -146,6 +147,7 @@ class WebhookEndpoint(BaseModel):
             "catalog_version": obj.get("catalog_version"),
             "status": obj.get("status"),
             "disabled_reason": obj.get("disabled_reason"),
+            "follow_latest_catalog": obj.get("follow_latest_catalog"),
             "secret_rotated_at": obj.get("secret_rotated_at"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),

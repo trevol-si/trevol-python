@@ -106,6 +106,7 @@ class RadianEventsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -184,6 +185,7 @@ class RadianEventsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -262,6 +264,7 @@ class RadianEventsApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -407,6 +410,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -475,6 +479,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -543,6 +548,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "bytes",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -628,6 +634,8 @@ class RadianEventsApi:
         created_to: Optional[StrictStr] = None,
         event_code: Optional[StrictStr] = None,
         invoice_cufe: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -661,6 +669,10 @@ class RadianEventsApi:
         :type event_code: str
         :param invoice_cufe:
         :type invoice_cufe: str
+        :param number: El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).
+        :type number: str
+        :param prefix: El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -692,6 +704,8 @@ class RadianEventsApi:
             created_to=created_to,
             event_code=event_code,
             invoice_cufe=invoice_cufe,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -700,6 +714,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEventList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -724,6 +739,8 @@ class RadianEventsApi:
         created_to: Optional[StrictStr] = None,
         event_code: Optional[StrictStr] = None,
         invoice_cufe: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -757,6 +774,10 @@ class RadianEventsApi:
         :type event_code: str
         :param invoice_cufe:
         :type invoice_cufe: str
+        :param number: El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).
+        :type number: str
+        :param prefix: El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -788,6 +809,8 @@ class RadianEventsApi:
             created_to=created_to,
             event_code=event_code,
             invoice_cufe=invoice_cufe,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -796,6 +819,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEventList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -820,6 +844,8 @@ class RadianEventsApi:
         created_to: Optional[StrictStr] = None,
         event_code: Optional[StrictStr] = None,
         invoice_cufe: Optional[StrictStr] = None,
+        number: Annotated[Optional[StrictStr], Field(description="El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).")] = None,
+        prefix: Annotated[Optional[StrictStr], Field(description="El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -853,6 +879,10 @@ class RadianEventsApi:
         :type event_code: str
         :param invoice_cufe:
         :type invoice_cufe: str
+        :param number: El número completo exacto del EVENTO, como sale en `number` (p. ej. `AR994000123`), no el de la factura (esa va con `invoice_cufe`).
+        :type number: str
+        :param prefix: El prefijo exacto del evento, como sale en `prefix` (`AR`, `RC`, `RB`, `AE` o `E0xx`). Para filtrar por tipo es mejor `event_code`.
+        :type prefix: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -884,6 +914,8 @@ class RadianEventsApi:
             created_to=created_to,
             event_code=event_code,
             invoice_cufe=invoice_cufe,
+            number=number,
+            prefix=prefix,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -892,6 +924,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEventList",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -911,6 +944,8 @@ class RadianEventsApi:
         created_to,
         event_code,
         invoice_cufe,
+        number,
+        prefix,
         _request_auth,
         _content_type,
         _headers,
@@ -964,6 +999,14 @@ class RadianEventsApi:
         if invoice_cufe is not None:
             
             _query_params.append(('invoice_cufe', invoice_cufe))
+            
+        if number is not None:
+            
+            _query_params.append(('number', number))
+            
+        if prefix is not None:
+            
+            _query_params.append(('prefix', prefix))
             
         # process the header parameters
         # process the form parameters
@@ -1058,6 +1101,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEvent",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1126,6 +1170,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEvent",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1194,6 +1239,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RadianEvent",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1323,6 +1369,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TacitAcceptance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1391,6 +1438,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TacitAcceptance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1459,6 +1507,7 @@ class RadianEventsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TacitAcceptance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1592,6 +1641,7 @@ class RadianEventsApi:
             '200': "RadianEvent",
             '202': "RadianEvent",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1662,6 +1712,7 @@ class RadianEventsApi:
             '200': "RadianEvent",
             '202': "RadianEvent",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -1732,6 +1783,7 @@ class RadianEventsApi:
             '200': "RadianEvent",
             '202': "RadianEvent",
             '409': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(

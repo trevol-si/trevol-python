@@ -122,6 +122,7 @@ _OPERACIONES = {(o["metodo"], o["ruta"]): o for o in OPERACIONES}
 # `Accept`, como Prism, solo ofrece el error si lo aceptas; el generado elige solo uno de los dos).
 _PROBLEMA = "application/problem+json"
 _ACCEPT = {"pdf": f"application/pdf, {_PROBLEMA}", "xml": f"application/xml, {_PROBLEMA}", "zip": f"application/zip, {_PROBLEMA}",
+           "png": f"image/png, {_PROBLEMA}",  # el logo de la empresa (0.4.0)
            "csv": f"text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, {_PROBLEMA}",  # los reportes: CSV o Excel según `format`
            "json": f"application/json, {_PROBLEMA}"}
 

@@ -59,8 +59,9 @@ class EquivalentDocumentInput(BaseModel):
     origin_note: Optional[OriginNote] = Field(default=None, description="La nota de ajuste que dio origen a este documento (opcional).")
     contingency: Optional[Contingency] = Field(default=None, description="Solo la contingencia 07 (el emisor transcribe un documento físico): `physical_document` con number, date y type. La 08 (la DIAN no contestó) no se pide: la decide Trevol y el documento responde `202` con `status: contingency`.")
     numbering: Optional[Numbering] = Field(default=None, description="Solo en el POS: el prefijo de la resolución POS que numera (una empresa con varias cajas o establecimientos tiene varias). Sin él, la más nueva vigente. Si no existe, `numbering_unavailable` (`no_resolution`).")
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El diseño del PDF de este documento (`pdd_…` o `classic`); gana al de la numeración y al predeterminado. `null` es lo mismo que no mandarlo. Guía: Diseño del PDF.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "pos", "extension", "prefix", "origin_note", "contingency", "numbering"]
+    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "pos", "extension", "prefix", "origin_note", "contingency", "numbering", "pdf_design_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -164,6 +165,11 @@ class EquivalentDocumentInput(BaseModel):
         if self.rounding is None and "rounding" in self.model_fields_set:
             _dict['rounding'] = None
 
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
+
         return _dict
 
     @classmethod
@@ -194,7 +200,8 @@ class EquivalentDocumentInput(BaseModel):
             "prefix": obj.get("prefix"),
             "origin_note": OriginNote.from_dict(obj["origin_note"]) if obj.get("origin_note") is not None else None,
             "contingency": Contingency.from_dict(obj["contingency"]) if obj.get("contingency") is not None else None,
-            "numbering": Numbering.from_dict(obj["numbering"]) if obj.get("numbering") is not None else None
+            "numbering": Numbering.from_dict(obj["numbering"]) if obj.get("numbering") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -50,8 +50,9 @@ class NoteInput(BaseModel):
     concept: StrictStr = Field(description="Concepto de corrección: NC 1–6, ND 1–4.")
     description: Optional[StrictStr] = None
     invoice: Optional[InvoiceReference] = None
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El diseño del PDF de este documento (`pdd_…` o `classic`); gana al de la numeración y al predeterminado. `null` es lo mismo que no mandarlo. Guía: Diseño del PDF.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "concept", "description", "invoice"]
+    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "concept", "description", "invoice", "pdf_design_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -143,6 +144,11 @@ class NoteInput(BaseModel):
         if self.rounding is None and "rounding" in self.model_fields_set:
             _dict['rounding'] = None
 
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
+
         return _dict
 
     @classmethod
@@ -168,7 +174,8 @@ class NoteInput(BaseModel):
             "rounding": obj.get("rounding"),
             "concept": obj.get("concept"),
             "description": obj.get("description"),
-            "invoice": InvoiceReference.from_dict(obj["invoice"]) if obj.get("invoice") is not None else None
+            "invoice": InvoiceReference.from_dict(obj["invoice"]) if obj.get("invoice") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

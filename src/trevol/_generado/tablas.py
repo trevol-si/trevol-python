@@ -22,12 +22,22 @@ from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
-VERSION = "0.3.1"
+VERSION = "0.4.0"
 API_VERSION = "2026-11-18"
 
 # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto.
 # llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna.
 OPERACIONES = [
+    {
+        "operationId": "archivePdfDesign",
+        "metodo": "POST",
+        "ruta": "/pdf_designs/{id}/archive",
+        "recurso": "PdfDesigns",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
     {
         "operationId": "associateNumberingRange",
         "metodo": "POST",
@@ -289,6 +299,16 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "createPdfDesign",
+        "metodo": "POST",
+        "ruta": "/pdf_designs",
+        "recurso": "PdfDesigns",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "createProduct",
         "metodo": "POST",
         "ruta": "/products",
@@ -353,6 +373,16 @@ OPERACIONES = [
         "metodo": "POST",
         "ruta": "/paper_numbering_ranges/{id}/deactivate",
         "recurso": "PaperNumberingRanges",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "deleteCompanyLogo",
+        "metodo": "DELETE",
+        "ruta": "/company/logo",
+        "recurso": "CompanySettings",
         "idempotente": False,
         "reintento": "solo_429",
         "binario": None,
@@ -799,6 +829,26 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "listCatalogEntries",
+        "metodo": "GET",
+        "ruta": "/catalogs/{name}",
+        "recurso": "Catalogs",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "listCatalogs",
+        "metodo": "GET",
+        "ruta": "/catalogs",
+        "recurso": "Catalogs",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "listCreditNotes",
         "metodo": "GET",
         "ruta": "/credit_notes",
@@ -943,6 +993,26 @@ OPERACIONES = [
         "metodo": "GET",
         "ruta": "/payrolls",
         "recurso": "Payrolls",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "listPdfDesigns",
+        "metodo": "GET",
+        "ruta": "/pdf_designs",
+        "recurso": "PdfDesigns",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "listPdfTemplates",
+        "metodo": "GET",
+        "ruta": "/pdf_templates",
+        "recurso": "PdfTemplates",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None,
@@ -1189,6 +1259,26 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "retrieveCompanyLogo",
+        "metodo": "GET",
+        "ruta": "/company/logo",
+        "recurso": "CompanySettings",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "retrieveCompanyLogoFile",
+        "metodo": "GET",
+        "ruta": "/company/logo/file",
+        "recurso": "CompanySettings",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": "png",
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "retrieveCreditNote",
         "metodo": "GET",
         "ruta": "/credit_notes/{id}",
@@ -1349,6 +1439,26 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "retrievePdfDesign",
+        "metodo": "GET",
+        "ruta": "/pdf_designs/{id}",
+        "recurso": "PdfDesigns",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "retrievePdfSettings",
+        "metodo": "GET",
+        "ruta": "/company/pdf_settings",
+        "recurso": "CompanySettings",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "retrieveProduct",
         "metodo": "GET",
         "ruta": "/products/{id}",
@@ -1479,12 +1589,32 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "sendCreditNoteEmail",
+        "metodo": "POST",
+        "ruta": "/credit_notes/{id}/email",
+        "recurso": "CreditNotes",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "sendDebitNote",
         "metodo": "POST",
         "ruta": "/debit_notes/{id}/send",
         "recurso": "DebitNotes",
         "idempotente": False,
         "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "sendDebitNoteEmail",
+        "metodo": "POST",
+        "ruta": "/debit_notes/{id}/email",
+        "recurso": "DebitNotes",
+        "idempotente": True,
+        "reintento": "seguro",
         "binario": None,
         "llave": "api_o_administracion"
     },
@@ -1509,12 +1639,42 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "sendEquivalentDocumentAdjustmentEmail",
+        "metodo": "POST",
+        "ruta": "/equivalent_document_adjustments/{id}/email",
+        "recurso": "EquivalentDocumentAdjustments",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "sendEquivalentDocumentEmail",
+        "metodo": "POST",
+        "ruta": "/equivalent_documents/{id}/email",
+        "recurso": "EquivalentDocuments",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "sendInvoice",
         "metodo": "POST",
         "ruta": "/invoices/{id}/send",
         "recurso": "Invoices",
         "idempotente": False,
         "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "sendInvoiceEmail",
+        "metodo": "POST",
+        "ruta": "/invoices/{id}/email",
+        "recurso": "Invoices",
+        "idempotente": True,
+        "reintento": "seguro",
         "binario": None,
         "llave": "api_o_administracion"
     },
@@ -1579,6 +1739,16 @@ OPERACIONES = [
         "llave": "api_o_administracion"
     },
     {
+        "operationId": "updateCompanyLogo",
+        "metodo": "PUT",
+        "ruta": "/company/logo",
+        "recurso": "CompanySettings",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
         "operationId": "updateCustomer",
         "metodo": "PATCH",
         "ruta": "/customers/{id}",
@@ -1593,6 +1763,26 @@ OPERACIONES = [
         "metodo": "PATCH",
         "ruta": "/paper_numbering_ranges/{id}",
         "recurso": "PaperNumberingRanges",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "updatePdfDesign",
+        "metodo": "PATCH",
+        "ruta": "/pdf_designs/{id}",
+        "recurso": "PdfDesigns",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "updatePdfSettings",
+        "metodo": "PATCH",
+        "ruta": "/company/pdf_settings",
+        "recurso": "CompanySettings",
         "idempotente": False,
         "reintento": "seguro",
         "binario": None,
@@ -1624,6 +1814,8 @@ OPERACIONES = [
 ETIQUETAS = [
     "Account",
     "Balance",
+    "Catalogs",
+    "CompanySettings",
     "CreditNotes",
     "Customers",
     "DebitNotes",
@@ -1641,6 +1833,8 @@ ETIQUETAS = [
     "PaperNumberingRanges",
     "PayrollAdjustments",
     "Payrolls",
+    "PdfDesigns",
+    "PdfTemplates",
     "Products",
     "RadianEvents",
     "RadianStatus",
@@ -1665,6 +1859,8 @@ CLASE_POR_CODE = {
     "idempotency_key_required": "InvalidRequestError",
     "idempotency_key_reused": "IdempotencyError",
     "validation_error": "ValidationError",
+    "logo_invalid": "ValidationError",
+    "pdf_design_invalid": "ValidationError",
     "external_id_in_use": "ConflictError",
     "invalid_state": "ConflictError",
     "duplicate_document": "ConflictError",
@@ -1681,6 +1877,10 @@ CLASE_POR_CODE = {
     "paper_numbering_limit_reached": "ConflictError",
     "company_exists": "ConflictError",
     "key_limit_reached": "ConflictError",
+    "pdf_design_limit_reached": "ConflictError",
+    "pdf_design_in_use": "ConflictError",
+    "pdf_design_outdated": "ConflictError",
+    "pdf_design_archived": "ConflictError",
     "company_not_enabled": "PreconditionError",
     "numbering_unavailable": "PreconditionError",
     "certificate_problem": "PreconditionError",

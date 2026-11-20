@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.allowance_charge import AllowanceCharge
 from trevol._generado.models.dian_result import DianResult
@@ -41,6 +41,7 @@ class SupportDocument(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="sd_…")
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `support_document`.")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.")
     status: Optional[StrictStr] = Field(default=None, description="`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`. Valores conocidos: `pending`, `sending`, `accepted`, `rejected`, `error`, `processing`.")
     number: Optional[StrictStr] = None
     prefix: Optional[StrictStr] = None
@@ -64,7 +65,7 @@ class SupportDocument(BaseModel):
     transmission: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `per_operation`, `weekly`.")
     adjustment_note: Optional[SupportAdjustmentReference] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "transmission", "adjustment_note"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "transmission", "adjustment_note"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -208,6 +209,7 @@ class SupportDocument(BaseModel):
             "id": obj.get("id"),
             "object": obj.get("object"),
             "environment": obj.get("environment"),
+            "simulated": obj.get("simulated"),
             "status": obj.get("status"),
             "number": obj.get("number"),
             "prefix": obj.get("prefix"),

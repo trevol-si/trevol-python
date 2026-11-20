@@ -30,6 +30,7 @@ from trevol._generado.models.equivalent_item import EquivalentItem
 from trevol._generado.models.extension import Extension
 from trevol._generado.models.origin_note import OriginNote
 from trevol._generado.models.payment import Payment
+from trevol._generado.models.pdf_design_applied import PdfDesignApplied
 from trevol._generado.models.period import Period
 from trevol._generado.models.pos import Pos
 from trevol._generado.models.prepayment import Prepayment
@@ -75,8 +76,10 @@ class EquivalentDocument(BaseModel):
     extension: Optional[Extension] = None
     origin_note: Optional[OriginNote] = None
     contingency: Optional[EquivalentDocumentContingency] = None
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El que pidió el documento, o null.")
+    pdf_design: Optional[PdfDesignApplied] = Field(default=None, description="El diseño fijado al emitir; null mientras está pendiente.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cude", "qr", "issued_at", "customer", "items", "payment", "document_type", "operation_type", "totals", "dian", "delivery", "created_at", "updated_at", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "withholdings", "pos", "extension", "origin_note", "contingency"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cude", "qr", "issued_at", "customer", "items", "payment", "document_type", "operation_type", "totals", "dian", "delivery", "created_at", "updated_at", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "withholdings", "pos", "extension", "origin_note", "contingency", "pdf_design_id", "pdf_design"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -176,6 +179,9 @@ class EquivalentDocument(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of contingency
         if self.contingency:
             _dict['contingency'] = self.contingency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pdf_design
+        if self.pdf_design:
+            _dict['pdf_design'] = self.pdf_design.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -231,6 +237,16 @@ class EquivalentDocument(BaseModel):
         if self.contingency is None and "contingency" in self.model_fields_set:
             _dict['contingency'] = None
 
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
+
+        # set to None if pdf_design (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design is None and "pdf_design" in self.model_fields_set:
+            _dict['pdf_design'] = None
+
         return _dict
 
     @classmethod
@@ -274,7 +290,9 @@ class EquivalentDocument(BaseModel):
             "pos": Pos.from_dict(obj["pos"]) if obj.get("pos") is not None else None,
             "extension": Extension.from_dict(obj["extension"]) if obj.get("extension") is not None else None,
             "origin_note": OriginNote.from_dict(obj["origin_note"]) if obj.get("origin_note") is not None else None,
-            "contingency": EquivalentDocumentContingency.from_dict(obj["contingency"]) if obj.get("contingency") is not None else None
+            "contingency": EquivalentDocumentContingency.from_dict(obj["contingency"]) if obj.get("contingency") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id"),
+            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
