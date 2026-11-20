@@ -28,7 +28,7 @@ class AccountCompanyOnboarding(BaseModel):
     En qué va la habilitación.
     """ # noqa: E501
     step: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `not_started`, `linking`, `preparing_software`, `sending_test_set`, `validating_test_set`, `done`, `stopped`.")
-    stop_reason: Optional[StrictStr] = Field(default=None, description="Con `status: stopped`, por qué se detuvo (el detalle se ve en la app); si no, null. Valores conocidos: `invalid_link`, `link_already_used`, `no_free_certificate`, `duplicate_email`, `missing_legal_representative`, `legal_representative_data`, `invalid_certificate`, `certificate_password`, `association_blocked`, `not_registered_for_testing`, `test_set_rejected`, `dian_portal_unavailable`, `captcha`, `internal_error`.")
+    stop_reason: Optional[StrictStr] = Field(default=None, description="Con `status: stopped`, por qué se detuvo (el detalle se ve en la app); si no, null. Valores conocidos: `invalid_link`, `link_already_used`, `no_free_certificate`, `duplicate_email`, `missing_legal_representative`, `legal_representative_data`, `invalid_certificate`, `certificate_password`, `association_blocked`, `not_registered_for_testing`, `test_set_rejected`, `dian_portal_unavailable`, `internal_error`.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["step", "stop_reason"]
 
