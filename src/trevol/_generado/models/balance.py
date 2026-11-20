@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from trevol._generado.models.balance_key_owner import BalanceKeyOwner
 from trevol._generado.models.balance_operation_prices import BalanceOperationPrices
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,7 +28,7 @@ from pydantic_core import to_jsonable_python
 
 class Balance(BaseModel):
     """
-    El saldo prepago de Trevol. Es de la **cuenta**, no de la empresa: todas las empresas de la cuenta lo comparten (`shared: true`) y cualquier llave de cualquiera de ellas, de lectura o de escritura, `test` o `live`, ve el mismo. Solo lo que se emite en producción (llaves `live`) lo consume; la habilitación (`test`) no cobra. `available` es lo que se puede gastar (en pesos); `held`, lo apartado por documentos que la DIAN todavía valida y por operaciones de la API en curso; `overdraft`, cuánto puede bajar `available` de cero al apartar un documento; `low_threshold`, el umbral del aviso de saldo bajo (el 20 % de la última recarga; `null` sin recargas). `level`: `empty` con `available` ≤ 0, `low` por debajo de `low_threshold`, si no `ok`. Con `available` por debajo del precio de un documento, emitir en producción responde 402 `insufficient_balance`. El evento `balance.low` avisa por webhook. `operation_prices`: el precio en pesos de cada operación que Trevol hace por la empresa en el portal de la DIAN y que se cobra del saldo (`dian_sync`: `POST /v1/dian_syncs`; `numbering_refresh`: `POST /v1/numbering_ranges/refresh`; `numbering_association`: `POST /v1/numbering_ranges/{id}/associate`; `numbering_request`: `POST /v1/numbering_requests`, una vez por solicitud). 0 es gratis. Solo en producción: se aparta al crearla, se cobra si termina bien y se devuelve si falla; sin saldo, 402 `insufficient_balance` y no se crea nada.
+    El saldo prepago de Trevol. Es de la **cuenta**, no de la empresa: todas las empresas de la cuenta lo comparten (`shared: true`) y cualquier llave de cualquiera de ellas, de lectura o de escritura, `test` o `live`, ve el mismo. Solo lo que se emite en producción (llaves `live`) lo consume; la habilitación (`test`) no cobra. `available` es lo que se puede gastar (en pesos); `held`, lo apartado por documentos que la DIAN todavía valida y por operaciones de la API en curso; `overdraft`, cuánto puede bajar `available` de cero al apartar un documento; `low_threshold`, el umbral del aviso de saldo bajo (el 20 % de la última recarga; `null` sin recargas). `level`: `empty` con `available` ≤ 0, `low` por debajo de `low_threshold`, si no `ok`. Con `available` por debajo del precio de un documento, emitir en producción responde 402 `insufficient_balance`. El evento `balance.low` avisa por webhook. `operation_prices`: el precio en pesos de cada operación que Trevol hace por la empresa en el portal de la DIAN y que se cobra del saldo (`dian_sync`: `POST /v1/dian_syncs`; `numbering_refresh`: `POST /v1/numbering_ranges/refresh`; `numbering_association`: `POST /v1/numbering_ranges/{id}/associate`; `numbering_request`: `POST /v1/numbering_requests`, una vez por solicitud). 0 es gratis. Solo en producción: se aparta al crearla, se cobra si termina bien y se devuelve si falla; sin saldo, 402 `insufficient_balance` y no se crea nada. Si la persona responsable de la llave no puede ver el saldo de la cuenta (en una cuenta compartida, un Facturador: en la app solo ve si alcanza), 403 `permission_denied` con `reason: key_owner_without_access`, y el 402 llega sin `balance_cop`.
     """ # noqa: E501
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `balance`.")
     currency: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `COP`.")
@@ -38,9 +39,10 @@ class Balance(BaseModel):
     level: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `ok`, `low`, `empty`.")
     updated_at: Optional[datetime] = Field(default=None, description="Cuándo cambió el saldo por última vez; null si nunca tuvo.")
     shared: Optional[StrictBool] = Field(default=None, description="Siempre true: el saldo es de la cuenta y lo comparten todas sus empresas.")
+    key_owner: Optional[BalanceKeyOwner] = Field(default=None, description="Cuando la llave paga primero con el saldo propio de su persona responsable (lo activa esa persona en la app): el nivel de ese saldo propio, sin montos (quien tiene la llave no ve cuánto tiene esa persona). null si la llave paga con el saldo de la cuenta. Los demás campos siguen siendo los de la cuenta.")
     operation_prices: Optional[BalanceOperationPrices] = Field(default=None, description="El precio en pesos de cada operación que Trevol hace por la empresa en el portal de la DIAN y que se cobra del saldo (0 es gratis). Solo en producción.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object", "currency", "available", "held", "overdraft", "low_threshold", "level", "updated_at", "shared", "operation_prices"]
+    __properties: ClassVar[List[str]] = ["object", "currency", "available", "held", "overdraft", "low_threshold", "level", "updated_at", "shared", "key_owner", "operation_prices"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +85,9 @@ class Balance(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of key_owner
+        if self.key_owner:
+            _dict['key_owner'] = self.key_owner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of operation_prices
         if self.operation_prices:
             _dict['operation_prices'] = self.operation_prices.to_dict()
@@ -100,6 +105,11 @@ class Balance(BaseModel):
         # and model_fields_set contains the field
         if self.updated_at is None and "updated_at" in self.model_fields_set:
             _dict['updated_at'] = None
+
+        # set to None if key_owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.key_owner is None and "key_owner" in self.model_fields_set:
+            _dict['key_owner'] = None
 
         return _dict
 
@@ -122,6 +132,7 @@ class Balance(BaseModel):
             "level": obj.get("level"),
             "updated_at": obj.get("updated_at"),
             "shared": obj.get("shared"),
+            "key_owner": BalanceKeyOwner.from_dict(obj["key_owner"]) if obj.get("key_owner") is not None else None,
             "operation_prices": BalanceOperationPrices.from_dict(obj["operation_prices"]) if obj.get("operation_prices") is not None else None
         })
         # store additional fields in additional_properties

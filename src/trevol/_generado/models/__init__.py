@@ -41,6 +41,7 @@ from trevol._generado.models.allowance_charge import AllowanceCharge
 from trevol._generado.models.alternative_currency import AlternativeCurrency
 from trevol._generado.models.balance import Balance
 from trevol._generado.models.balance_event_data import BalanceEventData
+from trevol._generado.models.balance_key_owner import BalanceKeyOwner
 from trevol._generado.models.balance_operation_prices import BalanceOperationPrices
 from trevol._generado.models.balance_transaction import BalanceTransaction
 from trevol._generado.models.balance_transaction_company import BalanceTransactionCompany

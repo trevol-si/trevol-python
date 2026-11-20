@@ -83,6 +83,7 @@ __all__ = [
     "AlternativeCurrency",
     "Balance",
     "BalanceEventData",
+    "BalanceKeyOwner",
     "BalanceOperationPrices",
     "BalanceTransaction",
     "BalanceTransactionCompany",
@@ -439,6 +440,7 @@ from trevol._generado.models.allowance_charge import AllowanceCharge as Allowanc
 from trevol._generado.models.alternative_currency import AlternativeCurrency as AlternativeCurrency
 from trevol._generado.models.balance import Balance as Balance
 from trevol._generado.models.balance_event_data import BalanceEventData as BalanceEventData
+from trevol._generado.models.balance_key_owner import BalanceKeyOwner as BalanceKeyOwner
 from trevol._generado.models.balance_operation_prices import BalanceOperationPrices as BalanceOperationPrices
 from trevol._generado.models.balance_transaction import BalanceTransaction as BalanceTransaction
 from trevol._generado.models.balance_transaction_company import BalanceTransactionCompany as BalanceTransactionCompany
