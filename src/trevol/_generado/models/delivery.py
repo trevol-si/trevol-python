@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.delivery_email import DeliveryEmail
+from trevol._generado.models.delivery_email_resends import DeliveryEmailResends
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,8 +34,9 @@ class Delivery(BaseModel):
     zip: Optional[StrictBool] = None
     xml: Optional[StrictBool] = None
     email: Optional[DeliveryEmail] = None
+    email_resends: Optional[DeliveryEmailResends] = Field(default=None, description="Los reenvíos del correo con `POST …/{id}/email`; null si nunca se reenvió. `status` y `email` siguen hablando del correo original. `last.deliveries` dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después. Sin `customers:read`, `last.to` y `last.deliveries[].to` salen en null.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["status", "pdf", "zip", "xml", "email"]
+    __properties: ClassVar[List[str]] = ["status", "pdf", "zip", "xml", "email", "email_resends"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class Delivery(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of email
         if self.email:
             _dict['email'] = self.email.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of email_resends
+        if self.email_resends:
+            _dict['email_resends'] = self.email_resends.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -94,6 +99,11 @@ class Delivery(BaseModel):
         # and model_fields_set contains the field
         if self.email is None and "email" in self.model_fields_set:
             _dict['email'] = None
+
+        # set to None if email_resends (nullable) is None
+        # and model_fields_set contains the field
+        if self.email_resends is None and "email_resends" in self.model_fields_set:
+            _dict['email_resends'] = None
 
         return _dict
 
@@ -111,7 +121,8 @@ class Delivery(BaseModel):
             "pdf": obj.get("pdf"),
             "zip": obj.get("zip"),
             "xml": obj.get("xml"),
-            "email": DeliveryEmail.from_dict(obj["email"]) if obj.get("email") is not None else None
+            "email": DeliveryEmail.from_dict(obj["email"]) if obj.get("email") is not None else None,
+            "email_resends": DeliveryEmailResends.from_dict(obj["email_resends"]) if obj.get("email_resends") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

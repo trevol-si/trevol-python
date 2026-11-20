@@ -103,6 +103,7 @@ class BalanceApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -178,6 +179,7 @@ class BalanceApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -253,6 +255,7 @@ class BalanceApi:
             '422': "Problem",
             '429': "Problem",
             '503': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -407,6 +410,7 @@ class BalanceApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BalanceTransactionList",
             '422': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -484,6 +488,7 @@ class BalanceApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BalanceTransactionList",
             '422': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -561,6 +566,7 @@ class BalanceApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BalanceTransactionList",
             '422': "Problem",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -698,6 +704,7 @@ class BalanceApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Balance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -762,6 +769,7 @@ class BalanceApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Balance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -826,6 +834,7 @@ class BalanceApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Balance",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(

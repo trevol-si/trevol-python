@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,13 +27,15 @@ class DocumentTotalsItem(BaseModel):
     """
     DocumentTotalsItem
     """ # noqa: E501
-    gross: Optional[StrictStr] = None
+    gross: Optional[StrictStr] = Field(default=None, description="Cantidad × precio SIN impuestos.")
     discount: Optional[StrictStr] = None
     line_extension: Optional[StrictStr] = None
     charge: Optional[StrictStr] = None
     commercial_value: Optional[StrictStr] = None
+    net_unit_price: Optional[StrictStr] = Field(default=None, description="Solo en las líneas con unit_price_includes_tax: el precio unitario sin impuestos que Trevol derivó (hasta 6 decimales), en la moneda de totals.")
+    total: Optional[StrictStr] = Field(default=None, description="Solo en las líneas con unit_price_includes_tax: line_extension más los impuestos de la línea, en la moneda de totals.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["gross", "discount", "line_extension", "charge", "commercial_value"]
+    __properties: ClassVar[List[str]] = ["gross", "discount", "line_extension", "charge", "commercial_value", "net_unit_price", "total"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,7 +99,9 @@ class DocumentTotalsItem(BaseModel):
             "discount": obj.get("discount"),
             "line_extension": obj.get("line_extension"),
             "charge": obj.get("charge"),
-            "commercial_value": obj.get("commercial_value")
+            "commercial_value": obj.get("commercial_value"),
+            "net_unit_price": obj.get("net_unit_price"),
+            "total": obj.get("total")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

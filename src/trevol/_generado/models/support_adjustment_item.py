@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.item_allowance import ItemAllowance
 from trevol._generado.models.standard_code import StandardCode
@@ -35,13 +35,14 @@ class SupportAdjustmentItem(BaseModel):
     description: StrictStr
     unit: Optional[StrictStr] = Field(default=None, description="Unidad de medida (tabla 13.3.6). Por defecto 94 (unidad).")
     quantity: StrictStr = Field(description="Número o texto decimal con punto («150000.50»).")
-    unit_price: StrictStr = Field(description="Precio unitario SIN impuestos.")
+    unit_price: StrictStr = Field(description="Precio unitario SIN impuestos (con unit_price_includes_tax, con ellos).")
+    unit_price_includes_tax: Optional[StrictBool] = Field(default=None, description="true: unit_price trae los impuestos de la línea; Trevol calcula el precio sin ellos.")
     taxes: Optional[List[SupportItemTax]] = Field(default=None, description="Solo IVA: {code: \"01\", rate: 0 | 5 | 19} o {code: \"01\", excluded: true}.")
     discounts: Optional[List[ItemAllowance]] = Field(default=None, description="Descuentos de la línea, sin código; la razón va de 10 a 5000 caracteres (NSBE04).")
     charges: Optional[List[SupportItemCharge]] = None
     standard_code: Optional[StandardCode] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "standard_code"]
+    __properties: ClassVar[List[str]] = ["code", "description", "unit", "quantity", "unit_price", "unit_price_includes_tax", "taxes", "discounts", "charges", "standard_code"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -127,6 +128,7 @@ class SupportAdjustmentItem(BaseModel):
             "unit": obj.get("unit"),
             "quantity": obj.get("quantity"),
             "unit_price": obj.get("unit_price"),
+            "unit_price_includes_tax": obj.get("unit_price_includes_tax"),
             "taxes": [SupportItemTax.from_dict(_item) for _item in obj["taxes"]] if obj.get("taxes") is not None else None,
             "discounts": [ItemAllowance.from_dict(_item) for _item in obj["discounts"]] if obj.get("discounts") is not None else None,
             "charges": [SupportItemCharge.from_dict(_item) for _item in obj["charges"]] if obj.get("charges") is not None else None,

@@ -31,6 +31,7 @@ from trevol._generado.models.invoice_contingency import InvoiceContingency
 from trevol._generado.models.invoice_reference import InvoiceReference
 from trevol._generado.models.item import Item
 from trevol._generado.models.payment import Payment
+from trevol._generado.models.pdf_design_applied import PdfDesignApplied
 from trevol._generado.models.shipment import Shipment
 from typing import Optional, Set
 from typing_extensions import Self
@@ -43,6 +44,7 @@ class Document(BaseModel):
     id: Optional[StrictStr] = Field(default=None, description="inv_… | cn_… | dn_…")
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `invoice`, `credit_note`, `debit_note`.")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.")
     status: Optional[StrictStr] = Field(default=None, description="`processing` solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como `error`. Valores conocidos: `pending`, `sending`, `accepted`, `rejected`, `error`, `contingency`, `processing`.")
     number: Optional[StrictStr] = None
     prefix: Optional[StrictStr] = None
@@ -70,8 +72,10 @@ class Document(BaseModel):
     delivery: Optional[Delivery] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El que pidió el documento, o null.")
+    pdf_design: Optional[PdfDesignApplied] = Field(default=None, description="El diseño fijado al emitir; null mientras está pendiente.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at", "pdf_design_id", "pdf_design"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -153,6 +157,9 @@ class Document(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of delivery
         if self.delivery:
             _dict['delivery'] = self.delivery.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pdf_design
+        if self.pdf_design:
+            _dict['pdf_design'] = self.pdf_design.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -208,6 +215,16 @@ class Document(BaseModel):
         if self.updated_at is None and "updated_at" in self.model_fields_set:
             _dict['updated_at'] = None
 
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
+
+        # set to None if pdf_design (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design is None and "pdf_design" in self.model_fields_set:
+            _dict['pdf_design'] = None
+
         return _dict
 
     @classmethod
@@ -223,6 +240,7 @@ class Document(BaseModel):
             "id": obj.get("id"),
             "object": obj.get("object"),
             "environment": obj.get("environment"),
+            "simulated": obj.get("simulated"),
             "status": obj.get("status"),
             "number": obj.get("number"),
             "prefix": obj.get("prefix"),
@@ -249,7 +267,9 @@ class Document(BaseModel):
             "dian": DianResult.from_dict(obj["dian"]) if obj.get("dian") is not None else None,
             "delivery": Delivery.from_dict(obj["delivery"]) if obj.get("delivery") is not None else None,
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "pdf_design_id": obj.get("pdf_design_id"),
+            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -580,6 +580,7 @@ class GeneralApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Acquirer",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -651,6 +652,7 @@ class GeneralApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Acquirer",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(
@@ -722,6 +724,7 @@ class GeneralApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Acquirer",
+            '403': "Problem",
             'default': "Problem",
         }
         response_data = self.api_client.call_api(

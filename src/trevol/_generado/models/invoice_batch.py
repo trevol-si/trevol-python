@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.invoice_batch_counts import InvoiceBatchCounts
 from trevol._generado.models.invoice_batch_item import InvoiceBatchItem
@@ -33,13 +33,14 @@ class InvoiceBatch(BaseModel):
     id: Optional[StrictStr] = None
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `invoice_batch`.")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.")
     status: Optional[StrictStr] = Field(default=None, description="completed cuando todas sus facturas reservadas llegaron a un estado final. Valores conocidos: `processing`, `completed`.")
     created_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None
     counts: Optional[InvoiceBatchCounts] = None
     items: Optional[List[InvoiceBatchItem]] = Field(default=None, description="Solo en POST y en GET /v1/invoice_batches/{id} (la lista no los trae).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "created_at", "completed_at", "counts", "items"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "created_at", "completed_at", "counts", "items"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +117,7 @@ class InvoiceBatch(BaseModel):
             "id": obj.get("id"),
             "object": obj.get("object"),
             "environment": obj.get("environment"),
+            "simulated": obj.get("simulated"),
             "status": obj.get("status"),
             "created_at": obj.get("created_at"),
             "completed_at": obj.get("completed_at"),

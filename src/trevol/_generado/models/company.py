@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.company_key import CompanyKey
 from trevol._generado.models.company_numbering import CompanyNumbering
@@ -37,11 +37,12 @@ class Company(BaseModel):
     trade_name: Optional[StrictStr] = None
     status: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `enabled`, `not_enabled`.")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    simulated: Optional[StrictBool] = Field(default=None, description="Solo en el entorno SIMULADO (la empresa simulada de la cuenta): el objeto se validó, se calculó y se firmó como siempre, pero nunca llegó a la DIAN ni tiene validez. Un objeto real no lleva esta propiedad.")
     numbering: Optional[List[CompanyNumbering]] = Field(default=None, description="Las numeraciones (resoluciones) activas del ambiente de la llave.")
     key: Optional[CompanyKey] = Field(default=None, description="La llave con que se llamó.")
     capabilities: Optional[Dict[str, Any]] = Field(default=None, description="Lo que ESTA llave puede emitir ahora (documento soporte, equivalente, nómina, eventos RADIAN). Informativo: si una lectura falla, esa clave no aparece.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object", "id", "nit", "check_digit", "name", "trade_name", "status", "environment", "numbering", "key", "capabilities"]
+    __properties: ClassVar[List[str]] = ["object", "id", "nit", "check_digit", "name", "trade_name", "status", "environment", "simulated", "numbering", "key", "capabilities"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -143,6 +144,7 @@ class Company(BaseModel):
             "trade_name": obj.get("trade_name"),
             "status": obj.get("status"),
             "environment": obj.get("environment"),
+            "simulated": obj.get("simulated"),
             "numbering": [CompanyNumbering.from_dict(_item) for _item in obj["numbering"]] if obj.get("numbering") is not None else None,
             "key": CompanyKey.from_dict(obj["key"]) if obj.get("key") is not None else None,
             "capabilities": obj.get("capabilities")

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from trevol._generado.models.preview_numbering import PreviewNumbering
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,9 +31,10 @@ class Preview(BaseModel):
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `preview`.")
     document: Optional[StrictStr] = Field(default=None, description="El `object` del documento que se emitiría (`invoice`, `credit_note`, `payroll`…).")
     environment: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `test`, `live`.")
+    numbering: Optional[PreviewNumbering] = Field(default=None, description="Solo en la factura que pide `numbering`: la numeración que la numeraría (el prefijo normalizado), ya comprobada. No reserva número.")
     totals: Optional[Dict[str, Any]] = Field(default=None, description="Los totales calculados: la misma forma que `totals` del documento (en nómina, devengados, deducciones y total del comprobante).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object", "document", "environment", "totals"]
+    __properties: ClassVar[List[str]] = ["object", "document", "environment", "numbering", "totals"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,9 @@ class Preview(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of numbering
+        if self.numbering:
+            _dict['numbering'] = self.numbering.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -100,6 +105,7 @@ class Preview(BaseModel):
             "object": obj.get("object"),
             "document": obj.get("document"),
             "environment": obj.get("environment"),
+            "numbering": PreviewNumbering.from_dict(obj["numbering"]) if obj.get("numbering") is not None else None,
             "totals": obj.get("totals")
         })
         # store additional fields in additional_properties

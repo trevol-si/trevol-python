@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.free_of_charge import FreeOfCharge
 from trevol._generado.models.item_allowance import ItemAllowance
@@ -38,7 +38,8 @@ class EquivalentItem(BaseModel):
     description: Optional[StrictStr] = None
     unit: Optional[StrictStr] = Field(default=None, description="Unidad de medida (tabla 13.3.6). Por defecto 94 (unidad).")
     quantity: Optional[StrictStr] = Field(default=None, description="Número o texto decimal con punto («150000.50»).")
-    unit_price: Optional[StrictStr] = Field(default=None, description="Precio unitario SIN impuestos.")
+    unit_price: Optional[StrictStr] = Field(default=None, description="Precio unitario SIN impuestos (con unit_price_includes_tax, con ellos).")
+    unit_price_includes_tax: Optional[StrictBool] = Field(default=None, description="true: unit_price trae los impuestos de la línea; Trevol calcula el precio sin ellos.")
     taxes: Optional[List[ItemTax]] = Field(default=None, description="Impuestos de la línea: {code, rate} porcentual, {code: \"01\", excluded: true} o nominal {code, unit_amount, unit?, quantity?}.")
     discounts: Optional[List[ItemAllowance]] = None
     charges: Optional[List[ItemAllowance]] = None
@@ -50,7 +51,7 @@ class EquivalentItem(BaseModel):
     income: Optional[StrictStr] = Field(default=None, description="Mandatos (tabla 16.16): \"own\" (por defecto), \"collected\" (ingreso recaudado para terceros) o \"third_party\" (facturado para terceros); los dos últimos con `mandator`. En 272 y 274 la línea del mandante va con \"collected\". Valores conocidos: `own`, `collected`, `third_party`.")
     mandator: Optional[ItemMandator] = Field(default=None, description="El mandante de un ingreso para terceros (con NIT en 272 y 274).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "income", "mandator"]
+    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "unit_price_includes_tax", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "income", "mandator"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -149,6 +150,7 @@ class EquivalentItem(BaseModel):
             "unit": obj.get("unit"),
             "quantity": obj.get("quantity"),
             "unit_price": obj.get("unit_price"),
+            "unit_price_includes_tax": obj.get("unit_price_includes_tax"),
             "taxes": [ItemTax.from_dict(_item) for _item in obj["taxes"]] if obj.get("taxes") is not None else None,
             "discounts": [ItemAllowance.from_dict(_item) for _item in obj["discounts"]] if obj.get("discounts") is not None else None,
             "charges": [ItemAllowance.from_dict(_item) for _item in obj["charges"]] if obj.get("charges") is not None else None,

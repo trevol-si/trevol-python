@@ -49,8 +49,9 @@ class EquivalentDocumentAdjustmentInput(BaseModel):
     concept: StrictStr = Field(description="Concepto de la nota (tabla 16.6): \"1\" devolución parcial, \"2\" anulación del documento (lleva exactamente sus valores), \"3\" rebaja o descuento, \"4\" ajuste de precio, \"5\" otros.")
     description: Optional[StrictStr] = Field(default=None, description="Opcional (20 a 5000 caracteres). Sin ella, Trevol pone el texto de la tabla (el EXACTO en la nota débito: NADBF04).")
     equivalent_document: EquivalentDocumentReference = Field(description="El documento que ajusta: {\"id\": \"pos_…\"} (de Trevol: validado, de la empresa y el ambiente de la llave) o {number, cude, issue_date, document_type, total?} si es de otra plataforma (`total` hace falta para anularlo).")
+    pdf_design_id: Optional[StrictStr] = Field(default=None, description="El diseño del PDF de este documento (`pdd_…` o `classic`); gana al de la numeración y al predeterminado. `null` es lo mismo que no mandarlo. Guía: Diseño del PDF.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "note_type", "concept", "description", "equivalent_document"]
+    __properties: ClassVar[List[str]] = ["external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "note_type", "concept", "description", "equivalent_document", "pdf_design_id"]
 
     @field_validator('note_type')
     def note_type_validate_enum(cls, value):
@@ -143,6 +144,11 @@ class EquivalentDocumentAdjustmentInput(BaseModel):
         if self.rounding is None and "rounding" in self.model_fields_set:
             _dict['rounding'] = None
 
+        # set to None if pdf_design_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.pdf_design_id is None and "pdf_design_id" in self.model_fields_set:
+            _dict['pdf_design_id'] = None
+
         return _dict
 
     @classmethod
@@ -168,7 +174,8 @@ class EquivalentDocumentAdjustmentInput(BaseModel):
             "note_type": obj.get("note_type"),
             "concept": obj.get("concept"),
             "description": obj.get("description"),
-            "equivalent_document": EquivalentDocumentReference.from_dict(obj["equivalent_document"]) if obj.get("equivalent_document") is not None else None
+            "equivalent_document": EquivalentDocumentReference.from_dict(obj["equivalent_document"]) if obj.get("equivalent_document") is not None else None,
+            "pdf_design_id": obj.get("pdf_design_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
