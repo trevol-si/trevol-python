@@ -39,7 +39,7 @@ class Balance(BaseModel):
     level: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `ok`, `low`, `empty`.")
     updated_at: Optional[datetime] = Field(default=None, description="Cuándo cambió el saldo por última vez; null si nunca tuvo.")
     shared: Optional[StrictBool] = Field(default=None, description="Siempre true: el saldo es de la cuenta y lo comparten todas sus empresas.")
-    key_owner: Optional[BalanceKeyOwner] = Field(default=None, description="Cuando la llave paga primero con el saldo propio de su persona responsable (lo activa esa persona en la app): el nivel de ese saldo propio, sin montos (quien tiene la llave no ve cuánto tiene esa persona). null si la llave paga con el saldo de la cuenta. Los demás campos siguen siendo los de la cuenta.")
+    key_owner: Optional[BalanceKeyOwner] = Field(default=None, description="Cuando la llave paga primero con el saldo propio de su persona responsable (así nace cada llave; esa persona lo puede apagar en la app): el nivel de ese saldo propio, sin montos (quien tiene la llave no ve cuánto tiene esa persona). null si la llave paga con el saldo de la cuenta (por ejemplo, la del titular, o si su persona responsable no tiene saldo propio). Los demás campos siguen siendo los de la cuenta.")
     operation_prices: Optional[BalanceOperationPrices] = Field(default=None, description="El precio en pesos de cada operación que Trevol hace por la empresa en el portal de la DIAN y que se cobra del saldo (0 es gratis). Solo en producción.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["object", "currency", "available", "held", "overdraft", "low_threshold", "level", "updated_at", "shared", "key_owner", "operation_prices"]
