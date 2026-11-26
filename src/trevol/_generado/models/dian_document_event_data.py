@@ -46,8 +46,9 @@ class DianDocumentEventData(BaseModel):
     counterpart: Optional[EventDianCounterpart] = Field(default=None, description="El emisor (el proveedor), con los datos que verificó la DIAN (el aviso solo sale de un documento que la sincronización ya trajo).")
     source: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `sync`, `mailbox`.")
     xml_available: Optional[StrictBool] = Field(default=None, description="Si se le puede pedir el XML a la DIAN con GET /v1/dian_documents/{id}/xml (tiene CUFE y la DIAN lo verificó).")
+    pdf_available: Optional[StrictBool] = Field(default=None, description="Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf (además, solo en producción).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object", "id", "direction", "environment", "type", "dian_type", "number", "prefix", "cufe", "issued_on", "received_on", "currency", "total", "tax_total", "counterpart", "source", "xml_available"]
+    __properties: ClassVar[List[str]] = ["object", "id", "direction", "environment", "type", "dian_type", "number", "prefix", "cufe", "issued_on", "received_on", "currency", "total", "tax_total", "counterpart", "source", "xml_available", "pdf_available"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -171,7 +172,8 @@ class DianDocumentEventData(BaseModel):
             "tax_total": obj.get("tax_total"),
             "counterpart": EventDianCounterpart.from_dict(obj["counterpart"]) if obj.get("counterpart") is not None else None,
             "source": obj.get("source"),
-            "xml_available": obj.get("xml_available")
+            "xml_available": obj.get("xml_available"),
+            "pdf_available": obj.get("pdf_available")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

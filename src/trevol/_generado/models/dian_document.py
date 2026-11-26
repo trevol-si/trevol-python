@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class DianDocument(BaseModel):
     """
-    Un documento de la empresa ante la DIAN (emitido con Trevol o con otro sistema, o recibido de un proveedor), tal como lo trajo la sincronización o el buzón. Es de solo lectura: no tiene PDF ni acciones aquí; su XML se le pide a la DIAN (`xml_available`).
+    Un documento de la empresa ante la DIAN (emitido con Trevol o con otro sistema, o recibido de un proveedor), tal como lo trajo la sincronización o el buzón. Es de solo lectura: su XML se le pide a la DIAN (`xml_available`) y también el PDF oficial que genera la DIAN (`pdf_available`, `pdf_status`).
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="Úsalo en `starting_after` para pedir la página siguiente.")
     object: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `dian_document`.")
@@ -47,8 +47,10 @@ class DianDocument(BaseModel):
     received_on: Optional[date] = Field(default=None, description="La fecha de recepción que lista la DIAN.")
     source: Optional[StrictStr] = Field(default=None, description="De dónde salió: la sincronización con la DIAN o el buzón de recepción (lo recibido). Lo del buzón aparece cuando la sincronización con la DIAN ya lo trajo. Valores conocidos: `sync`, `mailbox`.")
     xml_available: Optional[StrictBool] = Field(default=None, description="Si se le puede pedir el XML a la DIAN con GET /v1/dian_documents/{id}/xml (tiene CUFE y la DIAN lo verificó; Trevol no lo guarda). En lo emitido, además, si la llave tiene el permiso customers:read (su XML trae los datos personales del cliente).")
+    pdf_available: Optional[StrictBool] = Field(default=None, description="Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: solo en producción, con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read.")
+    pdf_status: Optional[StrictStr] = Field(default=None, description="Cómo va el PDF de la DIAN: `not_requested` (nunca se pidió, o el que se pidió venció a los 90 días), `pending` (Trevol lo está pidiendo a la DIAN), `ready` (se baja con GET /v1/dian_documents/{id}/pdf) o `failed` (la DIAN no lo entregó; no se cobró: se puede pedir otra vez).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "type", "dian_type", "number", "prefix", "cufe", "issued_on", "counterpart", "currency", "total", "tax_total", "dian_status", "direction", "received_on", "source", "xml_available"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "type", "dian_type", "number", "prefix", "cufe", "issued_on", "counterpart", "currency", "total", "tax_total", "dian_status", "direction", "received_on", "source", "xml_available", "pdf_available", "pdf_status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -173,7 +175,9 @@ class DianDocument(BaseModel):
             "direction": obj.get("direction"),
             "received_on": obj.get("received_on"),
             "source": obj.get("source"),
-            "xml_available": obj.get("xml_available")
+            "xml_available": obj.get("xml_available"),
+            "pdf_available": obj.get("pdf_available"),
+            "pdf_status": obj.get("pdf_status")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

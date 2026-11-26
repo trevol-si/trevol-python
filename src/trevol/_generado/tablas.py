@@ -22,7 +22,7 @@ from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 API_VERSION = "2026-11-18"
 
 # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto.
@@ -476,6 +476,16 @@ OPERACIONES = [
         "idempotente": False,
         "reintento": "seguro",
         "binario": "zip",
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "downloadDianDocumentPdf",
+        "metodo": "GET",
+        "ruta": "/dian_documents/{id}/pdf",
+        "recurso": "DianDocuments",
+        "idempotente": False,
+        "reintento": "seguro",
+        "binario": "pdf",
         "llave": "api_o_administracion"
     },
     {
@@ -1203,6 +1213,16 @@ OPERACIONES = [
         "metodo": "POST",
         "ruta": "/numbering_ranges/refresh",
         "recurso": "NumberingRanges",
+        "idempotente": False,
+        "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "requestDianDocumentPdf",
+        "metodo": "POST",
+        "ruta": "/dian_documents/{id}/pdf",
+        "recurso": "DianDocuments",
         "idempotente": False,
         "reintento": "solo_429",
         "binario": None,

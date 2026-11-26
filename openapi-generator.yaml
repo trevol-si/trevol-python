@@ -6,7 +6,7 @@ inputSpec: especificacion/openapi.sdk.enums-abiertos.json
 additionalProperties:
   packageName: trevol._generado
   projectName: trevol
-  packageVersion: 0.5.0
+  packageVersion: 0.6.0
   generateSourceCodeOnly: true
   hideGenerationTimestamp: true
   sortParamsByRequiredFlag: true

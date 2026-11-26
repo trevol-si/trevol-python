@@ -25,14 +25,15 @@ from pydantic_core import to_jsonable_python
 
 class BalanceOperationPrices(BaseModel):
     """
-    El precio en pesos de cada operación que Trevol hace por la empresa en el portal de la DIAN y que se cobra del saldo (0 es gratis). Solo en producción.
+    El precio en pesos de cada operación de la API que Trevol hace por la empresa ante la DIAN y que se cobra del saldo (0 es gratis). Solo en producción.
     """ # noqa: E501
     dian_sync: Optional[StrictInt] = None
     numbering_refresh: Optional[StrictInt] = None
     numbering_association: Optional[StrictInt] = None
     numbering_request: Optional[StrictInt] = None
+    dian_document_pdf: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["dian_sync", "numbering_refresh", "numbering_association", "numbering_request"]
+    __properties: ClassVar[List[str]] = ["dian_sync", "numbering_refresh", "numbering_association", "numbering_request", "dian_document_pdf"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,7 +96,8 @@ class BalanceOperationPrices(BaseModel):
             "dian_sync": obj.get("dian_sync"),
             "numbering_refresh": obj.get("numbering_refresh"),
             "numbering_association": obj.get("numbering_association"),
-            "numbering_request": obj.get("numbering_request")
+            "numbering_request": obj.get("numbering_request"),
+            "dian_document_pdf": obj.get("dian_document_pdf")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

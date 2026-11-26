@@ -27,8 +27,8 @@ class BalanceTransactionOperation(BaseModel):
     """
     Solo en `type: operation`: la operación de la API que se cobró y el id de lo que creó.
     """ # noqa: E501
-    type: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `dian_sync`, `numbering_refresh`, `numbering_association`, `numbering_request`.")
-    id: Optional[StrictStr] = Field(default=None, description="dsync_… (sincronización), nas_… (asociación) o nreq_… (solicitud); null en una lectura de numeraciones.")
+    type: Optional[StrictStr] = Field(default=None, description="Valores conocidos: `dian_sync`, `numbering_refresh`, `numbering_association`, `numbering_request`, `dian_document_pdf`.")
+    id: Optional[StrictStr] = Field(default=None, description="dsync_… (sincronización), nas_… (asociación), nreq_… (solicitud) o ddoc_… (el documento del PDF de la DIAN); null en una lectura de numeraciones.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "id"]
 

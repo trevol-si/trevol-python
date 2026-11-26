@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 # Define package exports
 __all__ = [
@@ -143,6 +143,8 @@ __all__ = [
     "DianDocument",
     "DianDocumentEventData",
     "DianDocumentList",
+    "DianDocumentPdf",
+    "DianDocumentPdfError",
     "DianResult",
     "DianRule",
     "DianSync",
@@ -528,6 +530,8 @@ from trevol._generado.models.dian_counterpart import DianCounterpart as DianCoun
 from trevol._generado.models.dian_document import DianDocument as DianDocument
 from trevol._generado.models.dian_document_event_data import DianDocumentEventData as DianDocumentEventData
 from trevol._generado.models.dian_document_list import DianDocumentList as DianDocumentList
+from trevol._generado.models.dian_document_pdf import DianDocumentPdf as DianDocumentPdf
+from trevol._generado.models.dian_document_pdf_error import DianDocumentPdfError as DianDocumentPdfError
 from trevol._generado.models.dian_result import DianResult as DianResult
 from trevol._generado.models.dian_rule import DianRule as DianRule
 from trevol._generado.models.dian_sync import DianSync as DianSync

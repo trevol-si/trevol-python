@@ -97,6 +97,8 @@ from trevol._generado.models.dian_counterpart import DianCounterpart
 from trevol._generado.models.dian_document import DianDocument
 from trevol._generado.models.dian_document_event_data import DianDocumentEventData
 from trevol._generado.models.dian_document_list import DianDocumentList
+from trevol._generado.models.dian_document_pdf import DianDocumentPdf
+from trevol._generado.models.dian_document_pdf_error import DianDocumentPdfError
 from trevol._generado.models.dian_result import DianResult
 from trevol._generado.models.dian_rule import DianRule
 from trevol._generado.models.dian_sync import DianSync

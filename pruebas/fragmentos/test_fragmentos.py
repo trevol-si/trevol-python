@@ -19,7 +19,7 @@ LLAVE_ADMINISTRACION = "tva_test_" + "a1" * 32
 
 
 def test_la_estructura():
-    assert len(OPERACIONES) == 178 and DATOS["lenguajes"][:3] == ["curl", "node", "python"]  # los demás SDK suman los suyos después
+    assert len(OPERACIONES) == 180 and DATOS["lenguajes"][:3] == ["curl", "node", "python"]  # los demás SDK suman los suyos después
     assert sorted(p.stem for p in PROGRAMAS.glob("*.py")) == OPERACIONES
     for op in OPERACIONES:
         assert "Trevol()" in DATOS["fragmentos"][op]["python"] and "TREVOL_API_KEY" in DATOS["fragmentos"][op]["python"]

@@ -154,9 +154,9 @@ def _cabeceras_serializadas(t, o):
 
 
 def test_cada_operacion_de_la_tabla_cae_en_su_regla():
-    """Las 178 operaciones, una por una: con una tva_ y empresa, las de empresa llevan las dos cabeceras y las demás ninguna; con una tva_
+    """Las 180 operaciones, una por una: con una tva_ y empresa, las de empresa llevan las dos cabeceras y las demás ninguna; con una tva_
     sin empresa, las de empresa fallan antes de la red; con una tvl_, nunca hay cabeceras y las de account fallan antes de la red."""
-    assert len(OPERACIONES) == 178
+    assert len(OPERACIONES) == 180
     assert {o["llave"] for o in OPERACIONES} == {"api_o_administracion", "administracion", "ninguna"}
     assert {o["operationId"] for o in OPERACIONES if o["llave"] == "ninguna"} == {"getHealth"}
     assert all(o["ruta"].startswith("/account") == (o["llave"] == "administracion") for o in OPERACIONES)
