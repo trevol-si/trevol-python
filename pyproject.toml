@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trevol"
-version = "0.6.0"
+version = "0.7.0"
 description = "SDK de Python para la API de Trevol: facturación electrónica ante la DIAN (Colombia). Python SDK for the Trevol API."
 readme = "README.md"
 license = "MIT"

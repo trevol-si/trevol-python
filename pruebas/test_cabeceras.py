@@ -9,7 +9,7 @@ def test_authorization_trevol_version_fija_user_agent_y_ninguna_x_trevol(banco):
     b.trevol.invoices.retrieve_invoice(id=DOCUMENTO["id"])
     c = b.peticiones[0]["cabeceras"]
     assert c["authorization"] == f"Bearer {LLAVE_TEST}"
-    assert c["trevol-version"] == API_VERSION == "2026-11-18"
+    assert c["trevol-version"] == API_VERSION == "2026-11-28"
     assert re.fullmatch(rf"trevol-python/{re.escape(VERSION)} \(python \d+\.\d+\.\d+; \+https://platform\.trevol\.si/docs\)", c["user-agent"])
     assert c["accept"] == "application/json, application/problem+json"
     assert not [k for k in c if k.startswith("x-trevol-")] and not {"trevol-empresa", "trevol-entorno", "trevol-escenario"} & set(c)
