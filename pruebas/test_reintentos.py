@@ -57,7 +57,7 @@ def test_un_fallo_de_red_en_post_invoices_con_clave_se_reintenta_y_agotado_es_ap
     b = banco(CORTAR)
     with pytest.raises(APIConnectionError) as e:
         b.trevol.invoices.create_invoice(invoice_input=ENTRADA_FACTURA)
-    assert e.value.idempotency_key == "00000000-0000-4000-8000-000000000001"
+    assert e.value.idempotency_key == "trevol-sdk:00000000-0000-4000-8000-000000000001"
     assert len(b.peticiones) == 3
     assert "tvl_" not in str(e.value)
 

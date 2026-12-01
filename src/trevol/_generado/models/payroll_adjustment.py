@@ -25,6 +25,7 @@ from trevol._generado.models.payroll_deductions import PayrollDeductions
 from trevol._generado.models.payroll_earnings import PayrollEarnings
 from trevol._generado.models.payroll_employee import PayrollEmployee
 from trevol._generado.models.payroll_employer import PayrollEmployer
+from trevol._generado.models.payroll_file_urls import PayrollFileUrls
 from trevol._generado.models.payroll_files import PayrollFiles
 from trevol._generado.models.payroll_payment import PayrollPayment
 from trevol._generado.models.payroll_period import PayrollPeriod
@@ -71,8 +72,9 @@ class PayrollAdjustment(BaseModel):
     files: Optional[PayrollFiles] = Field(default=None, description="Qué archivos hay (…/xml, …/zip, …/dian_response). No hay PDF.")
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    file_urls: Optional[PayrollFileUrls] = Field(default=None, description="La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cune", "qr", "issued_at", "submission", "type", "predecessor", "period", "pay_period", "currency", "exchange_rate", "notes", "employee", "payment", "payment_dates", "earnings", "deductions", "rounding", "generation_place", "employer", "totals", "dian", "files", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cune", "qr", "issued_at", "submission", "type", "predecessor", "period", "pay_period", "currency", "exchange_rate", "notes", "employee", "payment", "payment_dates", "earnings", "deductions", "rounding", "generation_place", "employer", "totals", "dian", "files", "created_at", "updated_at", "file_urls"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -148,6 +150,9 @@ class PayrollAdjustment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of files
         if self.files:
             _dict['files'] = self.files.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of file_urls
+        if self.file_urls:
+            _dict['file_urls'] = self.file_urls.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -251,7 +256,8 @@ class PayrollAdjustment(BaseModel):
             "dian": DianResult.from_dict(obj["dian"]) if obj.get("dian") is not None else None,
             "files": PayrollFiles.from_dict(obj["files"]) if obj.get("files") is not None else None,
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "file_urls": PayrollFileUrls.from_dict(obj["file_urls"]) if obj.get("file_urls") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

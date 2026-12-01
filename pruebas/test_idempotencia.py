@@ -8,7 +8,7 @@ def test_genera_una_clave_y_la_repite_en_los_tres_intentos(banco):
     b = banco(problema(503, "dian_unavailable", {"retryable": True}), problema(503, "dian_unavailable", {"retryable": True}), json_(201, DOCUMENTO))
     b.trevol.invoices.create_invoice(invoice_input=ENTRADA_FACTURA)
     claves = [p["cabeceras"].get("idempotency-key") for p in b.peticiones]
-    assert len(claves) == 3 and len(set(claves)) == 1 and claves[0] == "00000000-0000-4000-8000-000000000001"
+    assert len(claves) == 3 and len(set(claves)) == 1 and claves[0] == "trevol-sdk:00000000-0000-4000-8000-000000000001"
     assert len({p["cuerpo"] for p in b.peticiones}) == 1                   # el cuerpo viaja entero en cada intento
     assert '"external_id":"VENTA-2026-000123"' in b.peticiones[2]["cuerpo"].replace(" ", "")
 
@@ -31,7 +31,7 @@ def test_la_lleva_el_error_para_reintentar_mas_tarde_con_la_misma(banco):
     b = banco(problema(422, "dian_rejected"))
     with pytest.raises(DianRejectedError) as e:
         b.trevol.invoices.create_invoice(invoice_input=ENTRADA_FACTURA)
-    assert e.value.idempotency_key == "00000000-0000-4000-8000-000000000001"
+    assert e.value.idempotency_key == "trevol-sdk:00000000-0000-4000-8000-000000000001"
 
 
 def test_crear_corregir_y_la_recarga_la_llevan_el_resto_no(banco):

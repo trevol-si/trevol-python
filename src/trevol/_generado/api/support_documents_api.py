@@ -46,7 +46,7 @@ class SupportDocumentsApi:
         self,
         id: StrictStr,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -62,13 +62,13 @@ class SupportDocumentsApi:
     ) -> SupportDocument:
         """Corregir un documento soporte rechazado (mismo número) y reenviarlo
 
-        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. Pide `Idempotency-Key`.
+        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. `Idempotency-Key` opcional.
 
         :param id: (required)
         :type id: str
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -124,7 +124,7 @@ class SupportDocumentsApi:
         self,
         id: StrictStr,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -140,13 +140,13 @@ class SupportDocumentsApi:
     ) -> ApiResponse[SupportDocument]:
         """Corregir un documento soporte rechazado (mismo número) y reenviarlo
 
-        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. Pide `Idempotency-Key`.
+        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. `Idempotency-Key` opcional.
 
         :param id: (required)
         :type id: str
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -202,7 +202,7 @@ class SupportDocumentsApi:
         self,
         id: StrictStr,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -218,13 +218,13 @@ class SupportDocumentsApi:
     ) -> RESTResponseType:
         """Corregir un documento soporte rechazado (mismo número) y reenviarlo
 
-        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. Pide `Idempotency-Key`.
+        Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está `rejected`, `error` o `pending`. Uno `accepted` no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es `409 invalid_state`: espera el resultado. El `external_id` y la numeración no se cambian. `Idempotency-Key` opcional.
 
         :param id: (required)
         :type id: str
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -359,7 +359,7 @@ class SupportDocumentsApi:
     def create_support_document(
         self,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -375,11 +375,11 @@ class SupportDocumentsApi:
     ) -> SupportDocument:
         """Emitir un documento soporte
 
-        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. Pide `Idempotency-Key`: repetir la misma devuelve lo mismo sin enviar nada.
+        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.
 
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -437,7 +437,7 @@ class SupportDocumentsApi:
     def create_support_document_with_http_info(
         self,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -453,11 +453,11 @@ class SupportDocumentsApi:
     ) -> ApiResponse[SupportDocument]:
         """Emitir un documento soporte
 
-        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. Pide `Idempotency-Key`: repetir la misma devuelve lo mismo sin enviar nada.
+        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.
 
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -515,7 +515,7 @@ class SupportDocumentsApi:
     def create_support_document_without_preload_content(
         self,
         support_document_input: SupportDocumentInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -531,11 +531,11 @@ class SupportDocumentsApi:
     ) -> RESTResponseType:
         """Emitir un documento soporte
 
-        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. Pide `Idempotency-Key`: repetir la misma devuelve lo mismo sin enviar nada.
+        Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de `numbering`), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (`company_not_enabled` con `reason: missing_software`) y un rango vigente con números libres (`numbering_unavailable`, `no_resolution`). La `purchase_date` de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** `201` la DIAN lo validó (`status: accepted`). `202` solo en la versión 2026-10-22: la DIAN no contestó (`processing`), otra petición lo está enviando (`sending`) o, en habilitación, el set de pruebas todavía lo valida (`validating`, en las dos versiones); trae `Location` y `Retry-After`, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. `422` `validation_error` (se revisó a fondo ANTES de reservar: no se gastó el número, y `errors[]` dice el campo), `dian_rejected` (con `document` y las reglas traducidas; corrige con `PUT` y el mismo número), `company_not_enabled` o `numbering_unavailable` (con `reason`). `402` `insufficient_balance` (producción sin saldo: queda `pending` con su número). `409` `external_id_in_use` o `duplicate_document` (con `existing_id`). `503` `dian_unavailable` en la 2026-10-21. **Reintentos:** manda tu `external_id`; repetir el pedido con el mismo `external_id` y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, `409 external_id_in_use`). `Idempotency-Key` es opcional.
 
         :param support_document_input: (required)
         :type support_document_input: SupportDocumentInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

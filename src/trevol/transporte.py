@@ -81,6 +81,10 @@ def decidir(*, intento: int, reintento: str, max_reintentos: int, max_retry_afte
 
 
 # ── La Idempotency-Key ──────────────────────────────────────────────────────
+# El prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca).
+PREFIJO_CLAVE = "trevol-sdk:"
+
+
 def validar_clave(clave: str) -> None:
     if not (1 <= len(clave) <= 255) or any(not ("!" <= c <= "~") for c in clave):
         raise ConfigurationError("La idempotency_key debe tener de 1 a 255 caracteres ASCII visibles (sin espacios).")
@@ -168,7 +172,9 @@ class ClienteApi(ApiClient):
             dada = cabeceras.get("Idempotency-Key")
             if dada is not None:
                 validar_clave(str(dada))
-            clave = str(dada) if dada is not None else self._o.uuid()
+            # La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+            # `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+            clave = str(dada) if dada is not None else PREFIJO_CLAVE + self._o.uuid()
             cabeceras["Idempotency-Key"] = clave           # UNA clave por llamada: la misma en todos los reintentos
         else:
             cabeceras.pop("Idempotency-Key", None)

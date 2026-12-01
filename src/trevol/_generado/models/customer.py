@@ -29,7 +29,7 @@ class Customer(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="Facturar con un cliente del catálogo: `{\"id\": \"cus_…\"}` y, si quieres, `email` (el correo de ESTA factura). Con `id` no se mandan los demás datos ni `final_consumer`; el cliente sale del catálogo (activo, de la empresa y del ambiente de la llave). Lo que la petición no trae de `payment` sale de sus condiciones (`defaults`: forma de pago y plazo, medio de pago), y su correo si no mandas `email`; lo que mandas siempre gana. Si junto al `id` va el cliente completo (`document_type`, `document_number` y `name`, como en las respuestas), se usa ese y el `id` se ignora.")
     final_consumer: Optional[StrictBool] = None
-    document_type: Optional[StrictStr] = Field(default=None, description="Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA…")
+    document_type: Optional[StrictStr] = Field(default=None, description="Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: `rc` (11), `ti` (12), `cc` (13), `te` (21), `ce` (22), `nit` (31), `passport` (41), `foreign_id` (42), `pep` (47), `ppt` (48), `foreign_nit` (50), `nuip` (91).")
     document_number: Optional[StrictStr] = Field(default=None, description="Sin DV ni puntos; el DV lo calcula Trevol.")
     check_digit: Optional[StrictInt] = Field(default=None, description="Opcional: si viene, tiene que ser el DV del NIT.")
     name: Optional[StrictStr] = None

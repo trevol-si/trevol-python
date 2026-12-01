@@ -43,7 +43,7 @@ class DianSyncsApi:
     @validate_call
     def create_dian_sync(
         self,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         dian_sync_input: Optional[DianSyncInput] = None,
         _request_timeout: Union[
             None,
@@ -62,7 +62,7 @@ class DianSyncsApi:
 
         Ordena una sincronización con la DIAN, como «Sincronizar con la DIAN» en la app: el listado del portal de la DIAN (lo EMITIDO y, con `direction: all`, también lo RECIBIDO), sus XML, las resoluciones de numeración, los clientes y los productos. Trae lo de producción: solo con una llave `tvl_live_` de escritura (una de prueba recibe 403 `permission_denied` con `reason: live_mode_required`). Exige `Idempotency-Key`: repetir con la misma clave devuelve la MISMA sincronización. Responde 202 con el objeto `dian_sync`, `Location` y `Retry-After`; la sincronización toma minutos (las de años de facturas, más): el resultado llega por webhook (`dian_sync.completed` o `dian_sync.failed`) y con `GET /v1/dian_syncs/{id}`. `from` y `to` (AAAA-MM-DD): a lo sumo los últimos 3 meses (sin `from`, 3 meses; sin `to`, hoy); lo que ya se trajo no se borra. 409 `company_busy` (reintentable, con `existing_id` si es otra sincronización) si la empresa ya tiene una en curso u otro trámite con la DIAN; 422 `company_not_enabled` o `certificate_problem` si la empresa no puede entrar al portal; 429 `rate_limited` (`limit: dian_syncs`) con topes técnicos contra bucles: más de 60 por empresa en 24 horas, más de 60 por cuenta de Trevol en una hora, 2 de la cuenta en curso a la vez o si Trevol está atendiendo muchas a la vez (el `Retry-After` dice cuándo). **Se cobra del saldo** (solo en producción) el precio de `operation_prices` en `GET /v1/balance` (0 = gratis): se aparta al crearla, se cobra si termina bien y se devuelve si falla. Sin saldo: 402 `insufficient_balance` (con `balance_cop` y `price_cop`) y no se crea nada; la misma `Idempotency-Key` sirve después de recargar.
 
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param dian_sync_input:
         :type dian_sync_input: DianSyncInput
@@ -120,7 +120,7 @@ class DianSyncsApi:
     @validate_call
     def create_dian_sync_with_http_info(
         self,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         dian_sync_input: Optional[DianSyncInput] = None,
         _request_timeout: Union[
             None,
@@ -139,7 +139,7 @@ class DianSyncsApi:
 
         Ordena una sincronización con la DIAN, como «Sincronizar con la DIAN» en la app: el listado del portal de la DIAN (lo EMITIDO y, con `direction: all`, también lo RECIBIDO), sus XML, las resoluciones de numeración, los clientes y los productos. Trae lo de producción: solo con una llave `tvl_live_` de escritura (una de prueba recibe 403 `permission_denied` con `reason: live_mode_required`). Exige `Idempotency-Key`: repetir con la misma clave devuelve la MISMA sincronización. Responde 202 con el objeto `dian_sync`, `Location` y `Retry-After`; la sincronización toma minutos (las de años de facturas, más): el resultado llega por webhook (`dian_sync.completed` o `dian_sync.failed`) y con `GET /v1/dian_syncs/{id}`. `from` y `to` (AAAA-MM-DD): a lo sumo los últimos 3 meses (sin `from`, 3 meses; sin `to`, hoy); lo que ya se trajo no se borra. 409 `company_busy` (reintentable, con `existing_id` si es otra sincronización) si la empresa ya tiene una en curso u otro trámite con la DIAN; 422 `company_not_enabled` o `certificate_problem` si la empresa no puede entrar al portal; 429 `rate_limited` (`limit: dian_syncs`) con topes técnicos contra bucles: más de 60 por empresa en 24 horas, más de 60 por cuenta de Trevol en una hora, 2 de la cuenta en curso a la vez o si Trevol está atendiendo muchas a la vez (el `Retry-After` dice cuándo). **Se cobra del saldo** (solo en producción) el precio de `operation_prices` en `GET /v1/balance` (0 = gratis): se aparta al crearla, se cobra si termina bien y se devuelve si falla. Sin saldo: 402 `insufficient_balance` (con `balance_cop` y `price_cop`) y no se crea nada; la misma `Idempotency-Key` sirve después de recargar.
 
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param dian_sync_input:
         :type dian_sync_input: DianSyncInput
@@ -197,7 +197,7 @@ class DianSyncsApi:
     @validate_call
     def create_dian_sync_without_preload_content(
         self,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         dian_sync_input: Optional[DianSyncInput] = None,
         _request_timeout: Union[
             None,
@@ -216,7 +216,7 @@ class DianSyncsApi:
 
         Ordena una sincronización con la DIAN, como «Sincronizar con la DIAN» en la app: el listado del portal de la DIAN (lo EMITIDO y, con `direction: all`, también lo RECIBIDO), sus XML, las resoluciones de numeración, los clientes y los productos. Trae lo de producción: solo con una llave `tvl_live_` de escritura (una de prueba recibe 403 `permission_denied` con `reason: live_mode_required`). Exige `Idempotency-Key`: repetir con la misma clave devuelve la MISMA sincronización. Responde 202 con el objeto `dian_sync`, `Location` y `Retry-After`; la sincronización toma minutos (las de años de facturas, más): el resultado llega por webhook (`dian_sync.completed` o `dian_sync.failed`) y con `GET /v1/dian_syncs/{id}`. `from` y `to` (AAAA-MM-DD): a lo sumo los últimos 3 meses (sin `from`, 3 meses; sin `to`, hoy); lo que ya se trajo no se borra. 409 `company_busy` (reintentable, con `existing_id` si es otra sincronización) si la empresa ya tiene una en curso u otro trámite con la DIAN; 422 `company_not_enabled` o `certificate_problem` si la empresa no puede entrar al portal; 429 `rate_limited` (`limit: dian_syncs`) con topes técnicos contra bucles: más de 60 por empresa en 24 horas, más de 60 por cuenta de Trevol en una hora, 2 de la cuenta en curso a la vez o si Trevol está atendiendo muchas a la vez (el `Retry-After` dice cuándo). **Se cobra del saldo** (solo en producción) el precio de `operation_prices` en `GET /v1/balance` (0 = gratis): se aparta al crearla, se cobra si termina bien y se devuelve si falla. Sin saldo: 402 `insufficient_balance` (con `balance_cop` y `price_cop`) y no se crea nada; la misma `Idempotency-Key` sirve después de recargar.
 
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param dian_sync_input:
         :type dian_sync_input: DianSyncInput

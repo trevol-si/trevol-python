@@ -52,7 +52,7 @@ class AccountApi:
     def create_account_company(
         self,
         account_company_input: AccountCompanyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -68,11 +68,11 @@ class AccountApi:
     ) -> AccountCompany:
         """Reservar una empresa
 
-        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). `Idempotency-Key` obligatoria (7 días; la comparten las llaves de la cuenta en el mismo ambiente): repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
+        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
 
         :param account_company_input: (required)
         :type account_company_input: AccountCompanyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -108,7 +108,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountCompany",
-            '400': "Problem",
             '403': "Problem",
             '409': "Problem",
             '422': "Problem",
@@ -130,7 +129,7 @@ class AccountApi:
     def create_account_company_with_http_info(
         self,
         account_company_input: AccountCompanyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -146,11 +145,11 @@ class AccountApi:
     ) -> ApiResponse[AccountCompany]:
         """Reservar una empresa
 
-        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). `Idempotency-Key` obligatoria (7 días; la comparten las llaves de la cuenta en el mismo ambiente): repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
+        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
 
         :param account_company_input: (required)
         :type account_company_input: AccountCompanyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -186,7 +185,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountCompany",
-            '400': "Problem",
             '403': "Problem",
             '409': "Problem",
             '422': "Problem",
@@ -208,7 +206,7 @@ class AccountApi:
     def create_account_company_without_preload_content(
         self,
         account_company_input: AccountCompanyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -224,11 +222,11 @@ class AccountApi:
     ) -> RESTResponseType:
         """Reservar una empresa
 
-        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). `Idempotency-Key` obligatoria (7 días; la comparten las llaves de la cuenta en el mismo ambiente): repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
+        Reserva una empresa nueva en tu cuenta: responde 201 con ella en `pending`. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en `onboarding_url`: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (`tva_live_…`; con una `tva_test_…`, 403 con `reason: live_mode_required`) que tenga `companies:write`; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con `required_permission: companies:write`). Con `Idempotency-Key` (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con `Idempotent-Replayed: true`. Si el NIT ya está en tu cuenta: 409 `company_exists` con la empresa en `company`. Tope: 20 altas por hora y 100 por día por cuenta (429 `company_limit_reached`, con `limit` y `retry_after`).
 
         :param account_company_input: (required)
         :type account_company_input: AccountCompanyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -264,7 +262,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountCompany",
-            '400': "Problem",
             '403': "Problem",
             '409': "Problem",
             '422': "Problem",
@@ -364,7 +361,7 @@ class AccountApi:
         self,
         id: Annotated[StrictStr, Field(description="El `com_…` de la empresa.")],
         account_api_key_input: AccountApiKeyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -380,13 +377,13 @@ class AccountApi:
     ) -> AccountApiKey:
         """Crear una llave de empresa
 
-        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. `Idempotency-Key` obligatoria: repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
+        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. Con `Idempotency-Key` (opcional), repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
 
         :param id: El `com_…` de la empresa. (required)
         :type id: str
         :param account_api_key_input: (required)
         :type account_api_key_input: AccountApiKeyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -423,7 +420,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountApiKey",
-            '400': "Problem",
             '403': "Problem",
             '404': "Problem",
             '409': "Problem",
@@ -447,7 +443,7 @@ class AccountApi:
         self,
         id: Annotated[StrictStr, Field(description="El `com_…` de la empresa.")],
         account_api_key_input: AccountApiKeyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -463,13 +459,13 @@ class AccountApi:
     ) -> ApiResponse[AccountApiKey]:
         """Crear una llave de empresa
 
-        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. `Idempotency-Key` obligatoria: repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
+        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. Con `Idempotency-Key` (opcional), repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
 
         :param id: El `com_…` de la empresa. (required)
         :type id: str
         :param account_api_key_input: (required)
         :type account_api_key_input: AccountApiKeyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -506,7 +502,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountApiKey",
-            '400': "Problem",
             '403': "Problem",
             '404': "Problem",
             '409': "Problem",
@@ -530,7 +525,7 @@ class AccountApi:
         self,
         id: Annotated[StrictStr, Field(description="El `com_…` de la empresa.")],
         account_api_key_input: AccountApiKeyInput,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -546,13 +541,13 @@ class AccountApi:
     ) -> RESTResponseType:
         """Crear una llave de empresa
 
-        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. `Idempotency-Key` obligatoria: repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
+        Crea una llave `tvl_` de la empresa en el ambiente de tu llave de administración (`tvl_test_…` con una `tva_test_…`, `tvl_live_…` con una `tva_live_…`) y responde 201 con su `token` UNA vez: guárdalo, Trevol solo guarda su hash. Con `Idempotency-Key` (opcional), repetirla devuelve la misma llave con `token: null` e `Idempotent-Replayed: true`. La empresa tiene que estar habilitada (si no, 422 `company_not_enabled`) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 `key_limit_reached`). `customers_read` solo si tu llave de administración tiene `customers:read` (si no, 403 con `required_permission`). Al titular de la cuenta le llega un correo. Pide `keys:write`: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con `limit: api_keys`). Si revocas la llave de administración, caen con ella las llaves que creó.
 
         :param id: El `com_…` de la empresa. (required)
         :type id: str
         :param account_api_key_input: (required)
         :type account_api_key_input: AccountApiKeyInput
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -589,7 +584,6 @@ class AccountApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '401': "Problem",
             '201': "AccountApiKey",
-            '400': "Problem",
             '403': "Problem",
             '404': "Problem",
             '409': "Problem",

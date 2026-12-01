@@ -29,6 +29,7 @@ from trevol._generado.models.seller import Seller
 from trevol._generado.models.support_adjustment_item import SupportAdjustmentItem
 from trevol._generado.models.support_currency import SupportCurrency
 from trevol._generado.models.support_document_delivery import SupportDocumentDelivery
+from trevol._generado.models.support_document_file_urls import SupportDocumentFileUrls
 from trevol._generado.models.support_document_reference import SupportDocumentReference
 from typing import Optional, Set
 from typing_extensions import Self
@@ -65,8 +66,9 @@ class SupportDocumentAdjustment(BaseModel):
     concept: Optional[StrictStr] = Field(default=None, description="Concepto de la nota (tabla 16.2.4): 1 a 5.")
     description: Optional[StrictStr] = None
     support_document: Optional[SupportDocumentReference] = None
+    file_urls: Optional[SupportDocumentFileUrls] = Field(default=None, description="La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "concept", "description", "support_document"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "concept", "description", "support_document", "file_urls"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -145,6 +147,9 @@ class SupportDocumentAdjustment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of support_document
         if self.support_document:
             _dict['support_document'] = self.support_document.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of file_urls
+        if self.file_urls:
+            _dict['file_urls'] = self.file_urls.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -228,7 +233,8 @@ class SupportDocumentAdjustment(BaseModel):
             "allowance_charges": [AllowanceCharge.from_dict(_item) for _item in obj["allowance_charges"]] if obj.get("allowance_charges") is not None else None,
             "concept": obj.get("concept"),
             "description": obj.get("description"),
-            "support_document": SupportDocumentReference.from_dict(obj["support_document"]) if obj.get("support_document") is not None else None
+            "support_document": SupportDocumentReference.from_dict(obj["support_document"]) if obj.get("support_document") is not None else None,
+            "file_urls": SupportDocumentFileUrls.from_dict(obj["file_urls"]) if obj.get("file_urls") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

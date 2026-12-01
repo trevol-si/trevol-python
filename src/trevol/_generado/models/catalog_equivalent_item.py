@@ -49,8 +49,9 @@ class CatalogEquivalentItem(BaseModel):
     model: Optional[StrictStr] = None
     income: Optional[StrictStr] = Field(default=None, description="Mandatos (tabla 16.16): \"own\" (por defecto), \"collected\" (ingreso recaudado para terceros) o \"third_party\" (facturado para terceros); los dos últimos con `mandator`. En 272 y 274 la línea del mandante va con \"collected\". Valores conocidos: `own`, `collected`, `third_party`.")
     mandator: Optional[ItemMandator] = Field(default=None, description="El mandante de un ingreso para terceros (con NIT en 272 y 274).")
+    vat: Optional[StrictStr] = Field(default=None, description="Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "income", "mandator"]
+    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "income", "mandator", "vat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -158,7 +159,8 @@ class CatalogEquivalentItem(BaseModel):
             "brand": obj.get("brand"),
             "model": obj.get("model"),
             "income": obj.get("income"),
-            "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None
+            "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None,
+            "vat": obj.get("vat")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

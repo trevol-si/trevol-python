@@ -22,12 +22,32 @@ from trevol._generado.models.report_run_event_data import ReportRunEventData
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData
 from trevol._generado.models.test_event_data import TestEventData
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 API_VERSION = "2026-11-28"
 
 # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto.
 # llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna.
 OPERACIONES = [
+    {
+        "operationId": "acceptDianDocument",
+        "metodo": "POST",
+        "ruta": "/dian_documents/{id}/accept",
+        "recurso": "DianDocuments",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "acknowledgeDianDocument",
+        "metodo": "POST",
+        "ruta": "/dian_documents/{id}/acknowledge",
+        "recurso": "DianDocuments",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
     {
         "operationId": "archivePdfDesign",
         "metodo": "POST",
@@ -55,6 +75,26 @@ OPERACIONES = [
         "recurso": "NumberingRequests",
         "idempotente": False,
         "reintento": "solo_429",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "claimDianDocument",
+        "metodo": "POST",
+        "ruta": "/dian_documents/{id}/claim",
+        "recurso": "DianDocuments",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "confirmDianDocumentReceipt",
+        "metodo": "POST",
+        "ruta": "/dian_documents/{id}/confirm_receipt",
+        "recurso": "DianDocuments",
+        "idempotente": True,
+        "reintento": "seguro",
         "binario": None,
         "llave": "api_o_administracion"
     },
@@ -253,6 +293,26 @@ OPERACIONES = [
         "metodo": "POST",
         "ruta": "/invoice_batches",
         "recurso": "InvoiceBatches",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "createInvoiceCreditNote",
+        "metodo": "POST",
+        "ruta": "/invoices/{id}/credit_notes",
+        "recurso": "Invoices",
+        "idempotente": True,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "createInvoiceTacitAcceptance",
+        "metodo": "POST",
+        "ruta": "/invoices/{id}/tacit_acceptance",
+        "recurso": "Invoices",
         "idempotente": True,
         "reintento": "seguro",
         "binario": None,
@@ -1824,6 +1884,16 @@ OPERACIONES = [
         "ruta": "/webhook_endpoints/{id}",
         "recurso": "WebhookEndpoints",
         "idempotente": False,
+        "reintento": "seguro",
+        "binario": None,
+        "llave": "api_o_administracion"
+    },
+    {
+        "operationId": "voidInvoice",
+        "metodo": "POST",
+        "ruta": "/invoices/{id}/void",
+        "recurso": "Invoices",
+        "idempotente": True,
         "reintento": "seguro",
         "binario": None,
         "llave": "api_o_administracion"

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.free_of_charge import FreeOfCharge
 from trevol._generado.models.item_allowance import ItemAllowance
@@ -38,10 +38,10 @@ class Item(BaseModel):
     """ # noqa: E501
     product_id: Optional[StrictStr] = Field(default=None, description="Facturar con un producto del catálogo (`prod_…`): pone el código, la descripción (su nombre), la unidad, el precio y los impuestos; lo que mandes en el ítem pisa lo del producto. Con `product_id` solo `quantity` es obligatoria. No va en el documento soporte. Solo de entrada: los ítems de las respuestas no lo traen (se reenvían tal cual, sin volver al catálogo).")
     code: Optional[StrictStr] = Field(default=None, description="Código (texto).")
-    description: Optional[StrictStr] = None
+    description: StrictStr
     unit: Optional[StrictStr] = Field(default=None, description="Unidad de medida (tabla 13.3.6). Por defecto 94 (unidad).")
-    quantity: Optional[StrictStr] = Field(default=None, description="Número o texto decimal con punto («150000.50»).")
-    unit_price: Optional[StrictStr] = Field(default=None, description="Precio unitario SIN impuestos.")
+    quantity: StrictStr = Field(description="Número o texto decimal con punto («150000.50»).")
+    unit_price: StrictStr = Field(description="Precio unitario SIN impuestos.")
     taxes: Optional[List[ItemTax]] = Field(default=None, description="Impuestos de la línea: {code, rate} porcentual, {code: \"01\", excluded: true} o nominal {code, unit_amount, unit?, quantity?}.")
     discounts: Optional[List[ItemAllowance]] = None
     charges: Optional[List[ItemAllowance]] = None
@@ -52,13 +52,24 @@ class Item(BaseModel):
     model: Optional[StrictStr] = None
     aiu: Optional[StrictStr] = Field(default=None, description="AIU (solo con `operation_type` \"09\"): \"A\" administración, \"I\" imprevistos, \"U\" utilidad. Solo en facturas.")
     aiu_contract: Optional[StrictStr] = Field(default=None, description="El objeto del contrato AIU: solo en la línea A, y obligatorio en ella. Solo en facturas.")
-    income: Optional[StrictStr] = Field(default=None, description="Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas. Valores conocidos: `own`, `third_party`.")
+    income: Optional[StrictStr] = Field(default=None, description="Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas.")
     mandator: Optional[ItemMandator] = Field(default=None, description="El mandante de un ingreso para terceros. Solo en facturas.")
     consignment: Optional[ItemConsignment] = Field(default=None, description="La remesa del RNDC (transporte de carga, 12). Solo en facturas.")
     notary: Optional[ItemNotary] = Field(default=None, description="Matrícula inmobiliaria y valor comercial (notarios, 14). Solo en facturas.")
     properties: Optional[List[ItemProperty]] = Field(default=None, description="Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.")
+    vat: Optional[StrictStr] = Field(default=None, description="Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties"]
+    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties", "vat"]
+
+    @field_validator('income')
+    def income_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['own', 'third_party']):
+            raise ValueError("must be one of enum values ('own', 'third_party')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -183,7 +194,8 @@ class Item(BaseModel):
             "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None,
             "consignment": ItemConsignment.from_dict(obj["consignment"]) if obj.get("consignment") is not None else None,
             "notary": ItemNotary.from_dict(obj["notary"]) if obj.get("notary") is not None else None,
-            "properties": [ItemProperty.from_dict(_item) for _item in obj["properties"]] if obj.get("properties") is not None else None
+            "properties": [ItemProperty.from_dict(_item) for _item in obj["properties"]] if obj.get("properties") is not None else None,
+            "vat": obj.get("vat")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

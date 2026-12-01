@@ -38,9 +38,9 @@ from pydantic_core import to_jsonable_python
 
 class InvoiceBatchInvoiceInput(BaseModel):
     """
-    El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) más su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
+    El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) y, si quieres, su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
     """ # noqa: E501
-    idempotency_key: StrictStr = Field(description="La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.")
+    idempotency_key: Optional[StrictStr] = Field(default=None, description="Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su `external_id` como clave (como POST /v1/invoices).")
     external_id: Optional[StrictStr] = None
     customer: Optional[Customer] = None
     items: List[ItemInput]

@@ -24,6 +24,7 @@ from trevol._generado.models.allowance_charge import AllowanceCharge
 from trevol._generado.models.customer import Customer
 from trevol._generado.models.delivery import Delivery
 from trevol._generado.models.dian_result import DianResult
+from trevol._generado.models.document_file_urls import DocumentFileUrls
 from trevol._generado.models.document_totals import DocumentTotals
 from trevol._generado.models.equivalent_adjustment_item import EquivalentAdjustmentItem
 from trevol._generado.models.equivalent_document_reference import EquivalentDocumentReference
@@ -71,8 +72,9 @@ class EquivalentDocumentAdjustment(BaseModel):
     equivalent_document: Optional[EquivalentDocumentReference] = None
     pdf_design_id: Optional[StrictStr] = Field(default=None, description="El que pidió el documento, o null.")
     pdf_design: Optional[PdfDesignApplied] = Field(default=None, description="El diseño fijado al emitir; null mientras está pendiente.")
+    file_urls: Optional[DocumentFileUrls] = Field(default=None, description="La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cude", "qr", "issued_at", "customer", "items", "payment", "totals", "dian", "delivery", "created_at", "updated_at", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "note_type", "concept", "description", "equivalent_document", "pdf_design_id", "pdf_design"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cude", "qr", "issued_at", "customer", "items", "payment", "totals", "dian", "delivery", "created_at", "updated_at", "notes", "period", "references", "allowance_charges", "prepayments", "rounding", "note_type", "concept", "description", "equivalent_document", "pdf_design_id", "pdf_design", "file_urls"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -160,6 +162,9 @@ class EquivalentDocumentAdjustment(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pdf_design
         if self.pdf_design:
             _dict['pdf_design'] = self.pdf_design.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of file_urls
+        if self.file_urls:
+            _dict['file_urls'] = self.file_urls.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -262,7 +267,8 @@ class EquivalentDocumentAdjustment(BaseModel):
             "description": obj.get("description"),
             "equivalent_document": EquivalentDocumentReference.from_dict(obj["equivalent_document"]) if obj.get("equivalent_document") is not None else None,
             "pdf_design_id": obj.get("pdf_design_id"),
-            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None
+            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None,
+            "file_urls": DocumentFileUrls.from_dict(obj["file_urls"]) if obj.get("file_urls") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

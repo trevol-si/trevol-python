@@ -27,7 +27,7 @@ class SupportItemTax(BaseModel):
     """
     SupportItemTax
     """ # noqa: E501
-    code: StrictStr = Field(description="Código (texto).")
+    code: StrictStr = Field(description="Código (texto). También su nombre: `iva` (01), `ic` (02), `ica` (03), `inc` (04), `inc_bolsas` (22), `ibua` (34), `icui` (35).")
     rate: Optional[StrictStr] = Field(default=None, description="Tarifa en % (ICA y ReteICA: por mil).")
     excluded: Optional[StrictBool] = None
     additional_properties: Dict[str, Any] = {}

@@ -47,8 +47,9 @@ class EquivalentAdjustmentItem(BaseModel):
     model: Optional[StrictStr] = None
     income: Optional[StrictStr] = Field(default=None, description="Mandatos (tabla 16.16): \"own\" (por defecto), \"collected\" o \"third_party\". Valores conocidos: `own`, `collected`, `third_party`.")
     mandator: Optional[ItemMandator] = None
+    vat: Optional[StrictStr] = Field(default=None, description="Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "free_of_charge", "standard_code", "brand", "model", "income", "mandator"]
+    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "free_of_charge", "standard_code", "brand", "model", "income", "mandator", "vat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -149,7 +150,8 @@ class EquivalentAdjustmentItem(BaseModel):
             "brand": obj.get("brand"),
             "model": obj.get("model"),
             "income": obj.get("income"),
-            "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None
+            "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None,
+            "vat": obj.get("vat")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

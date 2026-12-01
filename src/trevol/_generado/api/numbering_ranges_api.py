@@ -46,7 +46,7 @@ class NumberingRangesApi:
     def associate_numbering_range(
         self,
         id: StrictStr,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         numbering_association_input: Optional[NumberingAssociationInput] = None,
         _request_timeout: Union[
             None,
@@ -67,7 +67,7 @@ class NumberingRangesApi:
 
         :param id: (required)
         :type id: str
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param numbering_association_input:
         :type numbering_association_input: NumberingAssociationInput
@@ -128,7 +128,7 @@ class NumberingRangesApi:
     def associate_numbering_range_with_http_info(
         self,
         id: StrictStr,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         numbering_association_input: Optional[NumberingAssociationInput] = None,
         _request_timeout: Union[
             None,
@@ -149,7 +149,7 @@ class NumberingRangesApi:
 
         :param id: (required)
         :type id: str
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param numbering_association_input:
         :type numbering_association_input: NumberingAssociationInput
@@ -210,7 +210,7 @@ class NumberingRangesApi:
     def associate_numbering_range_without_preload_content(
         self,
         id: StrictStr,
-        idempotency_key: Annotated[Optional[StrictStr], Field(description="Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).")] = None,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.")] = None,
         numbering_association_input: Optional[NumberingAssociationInput] = None,
         _request_timeout: Union[
             None,
@@ -231,7 +231,7 @@ class NumberingRangesApi:
 
         :param id: (required)
         :type id: str
-        :param idempotency_key: Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+        :param idempotency_key: Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su `external_id` como clave.
         :type idempotency_key: str
         :param numbering_association_input:
         :type numbering_association_input: NumberingAssociationInput

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 # Define package exports
 __all__ = [
@@ -155,6 +155,7 @@ __all__ = [
     "DianSyncList",
     "Document",
     "DocumentEventData",
+    "DocumentFileUrls",
     "DocumentReference",
     "DocumentTotals",
     "DocumentTotalsCurrency",
@@ -222,9 +223,12 @@ __all__ = [
     "InvoiceContingencyInput",
     "InvoiceContingencyPaperDocument",
     "InvoiceContingencyRelatedDocument",
+    "InvoiceCreditNoteInput",
+    "InvoiceCreditNoteLine",
     "InvoiceInput",
     "InvoiceList",
     "InvoiceReference",
+    "InvoiceVoidInput",
     "Item",
     "ItemAllowance",
     "ItemConsignment",
@@ -276,6 +280,7 @@ __all__ = [
     "PayrollEmployer",
     "PayrollEpctvBonus",
     "PayrollEventData",
+    "PayrollFileUrls",
     "PayrollFiles",
     "PayrollInput",
     "PayrollLeaves",
@@ -323,8 +328,11 @@ __all__ = [
     "ProblemFinding",
     "ProductList",
     "PublicServicesExtension",
+    "RadianActionInput",
+    "RadianClaimInput",
     "RadianEvent",
     "RadianEventData",
+    "RadianEventFileUrls",
     "RadianEventInput",
     "RadianEventInvoice",
     "RadianEventList",
@@ -361,6 +369,7 @@ __all__ = [
     "SupportDocumentAdjustmentList",
     "SupportDocumentDelivery",
     "SupportDocumentEventData",
+    "SupportDocumentFileUrls",
     "SupportDocumentInput",
     "SupportDocumentList",
     "SupportDocumentReference",
@@ -369,6 +378,7 @@ __all__ = [
     "SupportItemTax",
     "SupportItemWithholding",
     "TacitAcceptance",
+    "TacitAcceptanceInput",
     "TacitAcceptanceRule",
     "TaxCoverage",
     "TaxLine",
@@ -542,6 +552,7 @@ from trevol._generado.models.dian_sync_input import DianSyncInput as DianSyncInp
 from trevol._generado.models.dian_sync_list import DianSyncList as DianSyncList
 from trevol._generado.models.document import Document as Document
 from trevol._generado.models.document_event_data import DocumentEventData as DocumentEventData
+from trevol._generado.models.document_file_urls import DocumentFileUrls as DocumentFileUrls
 from trevol._generado.models.document_reference import DocumentReference as DocumentReference
 from trevol._generado.models.document_totals import DocumentTotals as DocumentTotals
 from trevol._generado.models.document_totals_currency import DocumentTotalsCurrency as DocumentTotalsCurrency
@@ -609,9 +620,12 @@ from trevol._generado.models.invoice_contingency_event_data import InvoiceContin
 from trevol._generado.models.invoice_contingency_input import InvoiceContingencyInput as InvoiceContingencyInput
 from trevol._generado.models.invoice_contingency_paper_document import InvoiceContingencyPaperDocument as InvoiceContingencyPaperDocument
 from trevol._generado.models.invoice_contingency_related_document import InvoiceContingencyRelatedDocument as InvoiceContingencyRelatedDocument
+from trevol._generado.models.invoice_credit_note_input import InvoiceCreditNoteInput as InvoiceCreditNoteInput
+from trevol._generado.models.invoice_credit_note_line import InvoiceCreditNoteLine as InvoiceCreditNoteLine
 from trevol._generado.models.invoice_input import InvoiceInput as InvoiceInput
 from trevol._generado.models.invoice_list import InvoiceList as InvoiceList
 from trevol._generado.models.invoice_reference import InvoiceReference as InvoiceReference
+from trevol._generado.models.invoice_void_input import InvoiceVoidInput as InvoiceVoidInput
 from trevol._generado.models.item import Item as Item
 from trevol._generado.models.item_allowance import ItemAllowance as ItemAllowance
 from trevol._generado.models.item_consignment import ItemConsignment as ItemConsignment
@@ -663,6 +677,7 @@ from trevol._generado.models.payroll_employee import PayrollEmployee as PayrollE
 from trevol._generado.models.payroll_employer import PayrollEmployer as PayrollEmployer
 from trevol._generado.models.payroll_epctv_bonus import PayrollEpctvBonus as PayrollEpctvBonus
 from trevol._generado.models.payroll_event_data import PayrollEventData as PayrollEventData
+from trevol._generado.models.payroll_file_urls import PayrollFileUrls as PayrollFileUrls
 from trevol._generado.models.payroll_files import PayrollFiles as PayrollFiles
 from trevol._generado.models.payroll_input import PayrollInput as PayrollInput
 from trevol._generado.models.payroll_leaves import PayrollLeaves as PayrollLeaves
@@ -710,8 +725,11 @@ from trevol._generado.models.problem_error import ProblemError as ProblemError
 from trevol._generado.models.problem_finding import ProblemFinding as ProblemFinding
 from trevol._generado.models.product_list import ProductList as ProductList
 from trevol._generado.models.public_services_extension import PublicServicesExtension as PublicServicesExtension
+from trevol._generado.models.radian_action_input import RadianActionInput as RadianActionInput
+from trevol._generado.models.radian_claim_input import RadianClaimInput as RadianClaimInput
 from trevol._generado.models.radian_event import RadianEvent as RadianEvent
 from trevol._generado.models.radian_event_data import RadianEventData as RadianEventData
+from trevol._generado.models.radian_event_file_urls import RadianEventFileUrls as RadianEventFileUrls
 from trevol._generado.models.radian_event_input import RadianEventInput as RadianEventInput
 from trevol._generado.models.radian_event_invoice import RadianEventInvoice as RadianEventInvoice
 from trevol._generado.models.radian_event_list import RadianEventList as RadianEventList
@@ -748,6 +766,7 @@ from trevol._generado.models.support_document_adjustment_input import SupportDoc
 from trevol._generado.models.support_document_adjustment_list import SupportDocumentAdjustmentList as SupportDocumentAdjustmentList
 from trevol._generado.models.support_document_delivery import SupportDocumentDelivery as SupportDocumentDelivery
 from trevol._generado.models.support_document_event_data import SupportDocumentEventData as SupportDocumentEventData
+from trevol._generado.models.support_document_file_urls import SupportDocumentFileUrls as SupportDocumentFileUrls
 from trevol._generado.models.support_document_input import SupportDocumentInput as SupportDocumentInput
 from trevol._generado.models.support_document_list import SupportDocumentList as SupportDocumentList
 from trevol._generado.models.support_document_reference import SupportDocumentReference as SupportDocumentReference
@@ -756,6 +775,7 @@ from trevol._generado.models.support_item_charge import SupportItemCharge as Sup
 from trevol._generado.models.support_item_tax import SupportItemTax as SupportItemTax
 from trevol._generado.models.support_item_withholding import SupportItemWithholding as SupportItemWithholding
 from trevol._generado.models.tacit_acceptance import TacitAcceptance as TacitAcceptance
+from trevol._generado.models.tacit_acceptance_input import TacitAcceptanceInput as TacitAcceptanceInput
 from trevol._generado.models.tacit_acceptance_rule import TacitAcceptanceRule as TacitAcceptanceRule
 from trevol._generado.models.tax_coverage import TaxCoverage as TaxCoverage
 from trevol._generado.models.tax_line import TaxLine as TaxLine

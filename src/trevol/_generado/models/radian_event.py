@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from trevol._generado.models.dian_result import DianResult
 from trevol._generado.models.event_claim import EventClaim
+from trevol._generado.models.radian_event_file_urls import RadianEventFileUrls
 from trevol._generado.models.radian_event_invoice import RadianEventInvoice
 from typing import Optional, Set
 from typing_extensions import Self
@@ -52,8 +53,9 @@ class RadianEvent(BaseModel):
     tacit: Optional[StrictBool] = Field(default=None, description="033 rechazada con DC24c: la factura ya quedó aceptada tácitamente.")
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    file_urls: Optional[RadianEventFileUrls] = Field(default=None, description="La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "event_code", "number", "prefix", "external_id", "origin", "cude", "issued_at", "invoice", "claim", "software", "provider", "dian", "already_registered", "already_registered_elsewhere", "tacit", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "status", "event_code", "number", "prefix", "external_id", "origin", "cude", "issued_at", "invoice", "claim", "software", "provider", "dian", "already_registered", "already_registered_elsewhere", "tacit", "created_at", "updated_at", "file_urls"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +107,9 @@ class RadianEvent(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of dian
         if self.dian:
             _dict['dian'] = self.dian.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of file_urls
+        if self.file_urls:
+            _dict['file_urls'] = self.file_urls.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -177,7 +182,8 @@ class RadianEvent(BaseModel):
             "already_registered_elsewhere": obj.get("already_registered_elsewhere"),
             "tacit": obj.get("tacit"),
             "created_at": obj.get("created_at"),
-            "updated_at": obj.get("updated_at")
+            "updated_at": obj.get("updated_at"),
+            "file_urls": RadianEventFileUrls.from_dict(obj["file_urls"]) if obj.get("file_urls") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

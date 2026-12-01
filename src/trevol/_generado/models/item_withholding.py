@@ -27,7 +27,7 @@ class ItemWithholding(BaseModel):
     """
     ItemWithholding
     """ # noqa: E501
-    code: StrictStr = Field(description="Código (texto).")
+    code: StrictStr = Field(description="Código (texto). También su nombre: `reteiva` (05), `reterenta` (06), `reteica` (07).")
     rate: StrictStr = Field(description="Tarifa en % (ICA y ReteICA: por mil).")
     self_withholding: Optional[StrictBool] = None
     additional_properties: Dict[str, Any] = {}

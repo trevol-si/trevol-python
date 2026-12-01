@@ -40,8 +40,9 @@ class SupportAdjustmentItem(BaseModel):
     discounts: Optional[List[ItemAllowance]] = Field(default=None, description="Descuentos de la línea, sin código; la razón va de 10 a 5000 caracteres (NSBE04).")
     charges: Optional[List[SupportItemCharge]] = None
     standard_code: Optional[StandardCode] = None
+    vat: Optional[StrictStr] = Field(default=None, description="Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "standard_code"]
+    __properties: ClassVar[List[str]] = ["code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "standard_code", "vat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -130,7 +131,8 @@ class SupportAdjustmentItem(BaseModel):
             "taxes": [SupportItemTax.from_dict(_item) for _item in obj["taxes"]] if obj.get("taxes") is not None else None,
             "discounts": [ItemAllowance.from_dict(_item) for _item in obj["discounts"]] if obj.get("discounts") is not None else None,
             "charges": [SupportItemCharge.from_dict(_item) for _item in obj["charges"]] if obj.get("charges") is not None else None,
-            "standard_code": StandardCode.from_dict(obj["standard_code"]) if obj.get("standard_code") is not None else None
+            "standard_code": StandardCode.from_dict(obj["standard_code"]) if obj.get("standard_code") is not None else None,
+            "vat": obj.get("vat")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

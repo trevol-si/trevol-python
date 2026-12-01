@@ -57,8 +57,9 @@ class CatalogItem(BaseModel):
     consignment: Optional[ItemConsignment] = Field(default=None, description="La remesa del RNDC (transporte de carga, 12). Solo en facturas.")
     notary: Optional[ItemNotary] = Field(default=None, description="Matrícula inmobiliaria y valor comercial (notarios, 14). Solo en facturas.")
     properties: Optional[List[ItemProperty]] = Field(default=None, description="Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.")
+    vat: Optional[StrictStr] = Field(default=None, description="Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties"]
+    __properties: ClassVar[List[str]] = ["product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties", "vat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -183,7 +184,8 @@ class CatalogItem(BaseModel):
             "mandator": ItemMandator.from_dict(obj["mandator"]) if obj.get("mandator") is not None else None,
             "consignment": ItemConsignment.from_dict(obj["consignment"]) if obj.get("consignment") is not None else None,
             "notary": ItemNotary.from_dict(obj["notary"]) if obj.get("notary") is not None else None,
-            "properties": [ItemProperty.from_dict(_item) for _item in obj["properties"]] if obj.get("properties") is not None else None
+            "properties": [ItemProperty.from_dict(_item) for _item in obj["properties"]] if obj.get("properties") is not None else None,
+            "vat": obj.get("vat")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

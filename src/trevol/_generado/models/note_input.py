@@ -47,7 +47,7 @@ class NoteInput(BaseModel):
     prepayments: Optional[List[Prepayment]] = Field(default=None, description="Anticipos (informativos: no restan del total).")
     withholdings: Optional[List[Withholding]] = Field(default=None, description="Retenciones (informativas): 05 ReteIVA, 06 ReteRenta, 07 ReteICA.")
     rounding: Optional[Any] = Field(default=None, description="true = redondeo al peso; o un valor entre -2.00 y 2.00. (Un booleano o un decimal con punto.)")
-    concept: StrictStr = Field(description="Concepto de corrección: NC 1–6, ND 1–4.")
+    concept: StrictStr = Field(description="Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: `return` (1), `void` (2), `discount` (3), `price_adjustment` (4), `early_payment_discount` (5), `volume_discount` (6); en la débito: `interest` (1), `expenses` (2), `value_change` (3), `other` (4).")
     description: Optional[StrictStr] = None
     invoice: Optional[InvoiceReference] = None
     pdf_design_id: Optional[StrictStr] = Field(default=None, description="El diseño del PDF de este documento (`pdd_…` o `classic`); gana al de la numeración y al predeterminado. `null` es lo mismo que no mandarlo. Guía: Diseño del PDF.")

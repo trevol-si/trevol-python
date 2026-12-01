@@ -25,6 +25,7 @@ from trevol._generado.models.customer import Customer
 from trevol._generado.models.delivery import Delivery
 from trevol._generado.models.delivery_terms import DeliveryTerms
 from trevol._generado.models.dian_result import DianResult
+from trevol._generado.models.document_file_urls import DocumentFileUrls
 from trevol._generado.models.document_totals import DocumentTotals
 from trevol._generado.models.interoperability import Interoperability
 from trevol._generado.models.invoice_contingency import InvoiceContingency
@@ -74,8 +75,9 @@ class Document(BaseModel):
     updated_at: Optional[datetime] = None
     pdf_design_id: Optional[StrictStr] = Field(default=None, description="El que pidió el documento, o null.")
     pdf_design: Optional[PdfDesignApplied] = Field(default=None, description="El diseño fijado al emitir; null mientras está pendiente.")
+    file_urls: Optional[DocumentFileUrls] = Field(default=None, description="La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at", "pdf_design_id", "pdf_design"]
+    __properties: ClassVar[List[str]] = ["id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at", "pdf_design_id", "pdf_design", "file_urls"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -160,6 +162,9 @@ class Document(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pdf_design
         if self.pdf_design:
             _dict['pdf_design'] = self.pdf_design.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of file_urls
+        if self.file_urls:
+            _dict['file_urls'] = self.file_urls.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -269,7 +274,8 @@ class Document(BaseModel):
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
             "pdf_design_id": obj.get("pdf_design_id"),
-            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None
+            "pdf_design": PdfDesignApplied.from_dict(obj["pdf_design"]) if obj.get("pdf_design") is not None else None,
+            "file_urls": DocumentFileUrls.from_dict(obj["file_urls"]) if obj.get("file_urls") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
